@@ -1,0 +1,1365 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gm_autoplay_banner_VNiQ3H": {
+      "type": "gm-autoplay-banner",
+      "blocks": {
+        "banner_7tNLKE": {
+          "type": "banner",
+          "settings": {
+            "desktop_banner": "shopify://shop_images/BANNER_3_DESKTOP.png",
+            "mobile_banner": "shopify://shop_images/BANNER_3_MOBILE.png",
+            "link": "shopify://collections/all"
+          }
+        },
+        "banner_88RTEV": {
+          "type": "banner",
+          "settings": {
+            "desktop_banner": "shopify://shop_images/BANNER_2_DESKTOP.png",
+            "mobile_banner": "shopify://shop_images/BANNER_2_M0BILE.png",
+            "link": "shopify://collections/all"
+          }
+        },
+        "banner_KAyVHR": {
+          "type": "banner",
+          "settings": {
+            "desktop_banner": "shopify://shop_images/BANNER_1_DESKTOP.png",
+            "mobile_banner": "shopify://shop_images/BANNER_1_MOBILE.png",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "banner_7tNLKE",
+        "banner_88RTEV",
+        "banner_KAyVHR"
+      ],
+      "name": "Autoplay Banner",
+      "settings": {
+        "autoplay_speed": 2000,
+        "bullet_color": "#62bd69",
+        "active_bullet_color": "#62bd69"
+      }
+    },
+    "marquee_QghnQn": {
+      "type": "marquee",
+      "blocks": {
+        "text_jLYkUh": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Enjoy Brighter Safer Drives with Electro</strong></p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "tight",
+            "letter_spacing": "tight",
+            "case": "none",
+            "wrap": "nowrap",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_jLYkUh"
+      ],
+      "name": "t:names.marquee_section",
+      "settings": {
+        "movement_direction": "reverse",
+        "color_scheme": "",
+        "padding-block-start": 24,
+        "padding-block-end": 0,
+        "gap_between_elements": 24
+      }
+    },
+    "gm_section_divider_PCgagb": {
+      "type": "gm-section-divider",
+      "name": "GM Section divider",
+      "settings": {
+        "shape": "waves_1",
+        "flip_horizontal": false,
+        "flip_vertical": false,
+        "shape_color": "#db9242",
+        "background_color": "#0000000f",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "section_RbhhRC": {
+      "type": "section",
+      "blocks": {
+        "group_W3N68H": {
+          "type": "group",
+          "name": "t:names.group",
+          "settings": {
+            "link": "",
+            "open_in_new_tab": false,
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 15,
+            "placeholder": "",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "video_6b9B6q": {
+              "type": "video",
+              "name": "t:names.video",
+              "settings": {
+                "source": "uploaded",
+                "video": "shopify://files/videos/Sample Video.mp4",
+                "video_url": "",
+                "video_autoplay": true,
+                "video_loop": true,
+                "alt": "",
+                "custom_width": 100,
+                "custom_width_mobile": 100,
+                "aspect_ratio": "auto",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 15,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "video_6b9B6q"
+          ]
+        },
+        "group_D4mkpy": {
+          "type": "group",
+          "settings": {
+            "link": "",
+            "open_in_new_tab": false,
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "placeholder": "",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_kXbWaT": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h2>Own the Night with Electro</h2>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_PVwGN6": {
+              "type": "text",
+              "settings": {
+                "text": "<p>No more dim roads or guesswork.<br/>Electro LED headlights give you clear vision, sharp style, and confidence behind the wheel.</p><p>✔ Bright, Focused Beam<br/>✔ Works in Any Weather<br/>✔ Built to Last<br/>✔ Easy Plug & Play Setup</p>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "paragraph",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "button_dRDVcz": {
+              "type": "button",
+              "settings": {
+                "label": "Shop now",
+                "link": "shopify://collections/all",
+                "open_in_new_tab": false,
+                "style_class": "button",
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_kXbWaT",
+            "text_PVwGN6",
+            "button_dRDVcz"
+          ]
+        }
+      },
+      "block_order": [
+        "group_W3N68H",
+        "group_D4mkpy"
+      ],
+      "name": "t:names.image_with_text",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 32,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-2",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      }
+    },
+    "gm_section_divider_wNj8CG": {
+      "type": "gm-section-divider",
+      "name": "GM Section divider",
+      "settings": {
+        "shape": "waves_1",
+        "flip_horizontal": false,
+        "flip_vertical": true,
+        "shape_color": "#db9242",
+        "background_color": "#0000000f",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "gm_features_section_cDrkaj": {
+      "type": "gm-features-section",
+      "blocks": {
+        "features_content_gLPEmD": {
+          "type": "features-content",
+          "settings": {
+            "text_1": "Powerful 15,000 Lumens Brightness",
+            "icon_1": "fa-solid fa-circle-check",
+            "text_2": "50,000-Hour Long Lifespan",
+            "icon_2": "fa-solid fa-circle-check",
+            "text_3": "All-Weather Waterproof Design",
+            "icon_3": "fa-solid fa-circle-check",
+            "text_4": "Smart Cooling – No Overheating",
+            "icon_4": "fa-solid fa-circle-check",
+            "image": "shopify://shop_images/Product_2_with_Car.webp"
+          }
+        }
+      },
+      "block_order": [
+        "features_content_gLPEmD"
+      ],
+      "name": "GM Features Section",
+      "settings": {
+        "heading": "Brighter Drives, Safer Journeys, Genuine Quality",
+        "btn_text": "Explore Now",
+        "link": "shopify://collections/all",
+        "heading_fs_desktop": 2,
+        "heading_fs_mobile": 1.4,
+        "text_fs_desktop": 1.2,
+        "text_fs_mobile": 1,
+        "button_fs_desktop": 1.4,
+        "button_fs_mobile": 1.2,
+        "icon_size_desktop": 1.2,
+        "icon_size_mobile": 0.8,
+        "font_weight_heading": "700",
+        "font_weight_text": "400",
+        "font_weight_btn": "600",
+        "section_bg": "#000000",
+        "text_bg": "#db9242",
+        "button_bg": "#ffe503",
+        "button_text_color": "#282827",
+        "heading_color": "#ffffff",
+        "text_color": "#282827",
+        "icon_color": "#282827",
+        "padding_top": 30,
+        "padding_bottom": 30
+      }
+    },
+    "gm_featured_text_Tj667k": {
+      "type": "gm-featured-text",
+      "blocks": {
+        "featured_text_E8HqRe": {
+          "type": "featured-text",
+          "settings": {
+            "text": "Super easy plug and play installation"
+          }
+        },
+        "featured_text_Kitn8H": {
+          "type": "featured-text",
+          "settings": {
+            "text": "Long-lasting performance over 50,000 hours"
+          }
+        },
+        "featured_text_UFM9PP": {
+          "type": "featured-text",
+          "settings": {
+            "text": "Dust and waterproof for all weather safety"
+          }
+        },
+        "featured_text_DTqHUd": {
+          "type": "featured-text",
+          "settings": {
+            "text": "15,000 lumens for unmatched visibility"
+          }
+        }
+      },
+      "block_order": [
+        "featured_text_E8HqRe",
+        "featured_text_Kitn8H",
+        "featured_text_UFM9PP",
+        "featured_text_DTqHUd"
+      ],
+      "name": "GM Featured text section",
+      "settings": {
+        "heading": "Drive Bright. Stay Safe at Night",
+        "subheading": "<p>LED headlights that cut through darkness for clear, confident night driving.</p>",
+        "btn_text": "Try it now",
+        "link": "",
+        "heading_fs_desktop": 2,
+        "heading_fs_mobile": 1.5,
+        "subheading_fs_desktop": 1.2,
+        "subheading_fs_mobile": 1,
+        "text_fs_desktop": 1.2,
+        "text_fs_mobile": 1,
+        "btn_fs_desktop": 1.4,
+        "btn_fs_mobile": 1.2,
+        "font_weight_heading": "700",
+        "font_weight_subheading": "400",
+        "font_weight_text": "400",
+        "font_weight_btn": "600",
+        "section_bg": "#000000",
+        "heading_color": "#ffffff",
+        "subheading_color": "#ffffff",
+        "content_bg": "#DB9242",
+        "button_bg": "#FFE503",
+        "button_text_color": "#000000",
+        "content_color": "#282827",
+        "content_border_color": "#282827",
+        "big_line_bg": "#FFE503",
+        "small_line_bg": "#F7F9F2",
+        "padding_top": 75,
+        "padding_bottom": 30
+      }
+    },
+    "product_list_fa6P9H": {
+      "type": "product-list",
+      "blocks": {
+        "group_8NBr4A": {
+          "type": "group",
+          "name": "t:names.group",
+          "settings": {
+            "link": "",
+            "open_in_new_tab": false,
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 20,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "placeholder": "",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 15,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "button_6dWmB3": {
+              "type": "button",
+              "name": "t:names.button",
+              "settings": {
+                "label": "View All",
+                "link": "shopify://collections/all",
+                "open_in_new_tab": false,
+                "style_class": "button",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "button_6dWmB3"
+          ]
+        },
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "center",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 23,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_YFtzcL": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h3>Shop Our Best Sellers</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_MWeP9V": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 6,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4"
+          ]
+        }
+      },
+      "block_order": [
+        "group_8NBr4A"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {h2 {font-size: 1.5rem; } p {font-size: 1rem; }}"
+      ],
+      "name": "Featured collection",
+      "settings": {
+        "collection": "all",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 8,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 94,
+        "padding-block-end": 48
+      }
+    },
+    "gm_section_divider_cLRkpf": {
+      "type": "gm-section-divider",
+      "name": "GM Section divider",
+      "settings": {
+        "shape": "waves_1",
+        "flip_horizontal": false,
+        "flip_vertical": false,
+        "shape_color": "#db9242",
+        "background_color": "#0000000f",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "gm_testimonial_slider_Jx964a": {
+      "type": "gm-testimonial-slider",
+      "blocks": {
+        "testimonial_slider_4hVyWL": {
+          "type": "testimonial-slider",
+          "settings": {
+            "heading": "Plug & Play Just Like Promised",
+            "review": "<p>Took me 10 minutes to install. Fit perfectly and the beam is super clear. I’ve recommended it to my cousins already.</p>",
+            "name": "Priya Tiwari"
+          }
+        },
+        "testimonial_slider_taFeLC": {
+          "type": "testimonial-slider",
+          "settings": {
+            "heading": "Worth Every Rupee",
+            "review": "<p>Didn’t expect this much brightness. Fog, rain — no problem at all. My battery is fine too. Great product and fast delivery.</p>",
+            "name": "Ankit Sharma"
+          }
+        },
+        "testimonial_slider_ACBgBR": {
+          "type": "testimonial-slider",
+          "settings": {
+            "heading": "Huge Difference in Night Driving",
+            "review": "<p>I drive early mornings and late nights, and these headlights changed everything. Way brighter than stock bulbs and easy to install too.</p>",
+            "name": "Rakesh Meena"
+          }
+        },
+        "testimonial_slider_YfqHNH": {
+          "type": "testimonial-slider",
+          "settings": {
+            "heading": "Plug & Play Just Like Promised",
+            "review": "<p>Took me 10 minutes to install. Fit perfectly and the beam is super clear. I’ve recommended it to my cousins already.</p>",
+            "name": "Priya Tiwari"
+          }
+        },
+        "testimonial_slider_EhQWX4": {
+          "type": "testimonial-slider",
+          "settings": {
+            "heading": "Worth Every Rupee",
+            "review": "<p>Didn’t expect this much brightness. Fog, rain — no problem at all. My battery is fine too. Great product and fast delivery.</p>",
+            "name": "Ankit Sharma"
+          }
+        },
+        "testimonial_slider_NB77fp": {
+          "type": "testimonial-slider",
+          "settings": {
+            "heading": "Huge Difference in Night Driving",
+            "review": "<p>I drive early mornings and late nights, and these headlights changed everything. Way brighter than stock bulbs and easy to install too.</p>",
+            "name": "Rakesh Meena"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_slider_4hVyWL",
+        "testimonial_slider_taFeLC",
+        "testimonial_slider_ACBgBR",
+        "testimonial_slider_YfqHNH",
+        "testimonial_slider_EhQWX4",
+        "testimonial_slider_NB77fp"
+      ],
+      "name": "GM Testimonial Slider",
+      "settings": {
+        "main_heading": "what our customers say",
+        "section_bg": "#DB9242",
+        "top_star_color": "#fed000",
+        "testimonial_bg": "#000000",
+        "title_color": "#000000",
+        "title_color_card": "#ffffff",
+        "text_color": "#ffffff",
+        "star_color": "#fed000",
+        "name_text_color": "#ffffff"
+      }
+    },
+    "gm_section_divider_6ek8zY": {
+      "type": "gm-section-divider",
+      "name": "GM Section divider",
+      "settings": {
+        "shape": "waves_1",
+        "flip_horizontal": false,
+        "flip_vertical": true,
+        "shape_color": "#db9242",
+        "background_color": "#0000000f",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "gm_comparison_table_DxHHTf": {
+      "type": "gm-comparison-table",
+      "blocks": {
+        "feature_6XAwPp": {
+          "type": "feature",
+          "settings": {
+            "feature": "Power-Saving Design",
+            "my_store_has": true,
+            "others_have": false
+          }
+        },
+        "feature_CCVBAP": {
+          "type": "feature",
+          "settings": {
+            "feature": "Prevents Overheating",
+            "my_store_has": true,
+            "others_have": false
+          }
+        },
+        "feature_wdx6FR": {
+          "type": "feature",
+          "settings": {
+            "feature": "14000 Lumens",
+            "my_store_has": true,
+            "others_have": false
+          }
+        },
+        "feature_aNAyfn": {
+          "type": "feature",
+          "settings": {
+            "feature": "IP68 Waterproof",
+            "my_store_has": true,
+            "others_have": false
+          }
+        },
+        "feature_gpp3h3": {
+          "type": "feature",
+          "settings": {
+            "feature": "Up to 32,000 Lumens",
+            "my_store_has": true,
+            "others_have": false
+          }
+        },
+        "feature_kc9dEQ": {
+          "type": "feature",
+          "settings": {
+            "feature": "50,000-Hour Lifespan",
+            "my_store_has": true,
+            "others_have": false
+          }
+        }
+      },
+      "block_order": [
+        "feature_6XAwPp",
+        "feature_CCVBAP",
+        "feature_wdx6FR",
+        "feature_aNAyfn",
+        "feature_gpp3h3",
+        "feature_kc9dEQ"
+      ],
+      "name": "GM Comparison Table",
+      "settings": {
+        "section_bg": "#000000",
+        "content_bg": "#181616",
+        "btn_bg": "#ffe503",
+        "btn_text": "#000000",
+        "heading_color": "#ffffff",
+        "pargraph_color": "#ffffff",
+        "table_header_color": "#000000",
+        "table_body_color": "#000000",
+        "heading": "See the Road Clearly",
+        "description": "Brighter, stronger, and built to last — for safer night driving, every time.",
+        "column1_header": "",
+        "column2_header": "Electro",
+        "column3_header": "Others",
+        "button_text": "Shop Now",
+        "button_link": "shopify://collections/all",
+        "font_weight_heading": "700",
+        "font_weight_text": "400",
+        "font_weight_btn": "600"
+      }
+    },
+    "section_RiXjwr": {
+      "type": "section",
+      "blocks": {
+        "group_aHMhw8": {
+          "type": "group",
+          "name": "t:names.group",
+          "settings": {
+            "link": "",
+            "open_in_new_tab": false,
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "placeholder": "",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "icon_YmpiWi": {
+              "type": "icon",
+              "name": "t:names.icon",
+              "settings": {
+                "icon": "star",
+                "width": 48,
+                "link": "",
+                "open_in_new_tab": false
+              },
+              "blocks": {}
+            },
+            "icon_L3hrXn": {
+              "type": "icon",
+              "name": "t:names.icon",
+              "settings": {
+                "icon": "star",
+                "width": 48,
+                "link": "",
+                "open_in_new_tab": false
+              },
+              "blocks": {}
+            },
+            "icon_dLrWBY": {
+              "type": "icon",
+              "name": "t:names.icon",
+              "settings": {
+                "icon": "star",
+                "width": 48,
+                "link": "",
+                "open_in_new_tab": false
+              },
+              "blocks": {}
+            },
+            "icon_ht6PF8": {
+              "type": "icon",
+              "name": "t:names.icon",
+              "settings": {
+                "icon": "star",
+                "width": 48,
+                "link": "",
+                "open_in_new_tab": false
+              },
+              "blocks": {}
+            },
+            "icon_686yc9": {
+              "type": "icon",
+              "name": "t:names.icon",
+              "settings": {
+                "icon": "star",
+                "width": 48,
+                "link": "",
+                "open_in_new_tab": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "icon_YmpiWi",
+            "icon_L3hrXn",
+            "icon_dLrWBY",
+            "icon_ht6PF8",
+            "icon_686yc9"
+          ]
+        },
+        "text_DFna7d": {
+          "type": "text",
+          "settings": {
+            "text": "<h2><strong>14-Day Risk-Free Guarantee</strong></h2>",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground-heading)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_M7b9dN": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "<p>Take your time to try it out. If it’s not the right fit, just return it within 14 days for a full refund. No stress, no questions.</p>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "paragraph",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "group_aHMhw8",
+        "text_DFna7d",
+        "text_M7b9dN"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {h2 {font-size: 1.5rem; } p {font-size: 1rem; } .icon-block__media {width: 24px; }}"
+      ],
+      "name": "t:names.pull_quote",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-2",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    },
+    "gm_faq_accordion_rYmnP9": {
+      "type": "gm-faq-accordion",
+      "blocks": {
+        "accordions_XAWVeF": {
+          "type": "accordions",
+          "settings": {
+            "question": "Will these LED lights fit my car?",
+            "answer": "<p>Yes, our LED lights are designed to fit most Indian car models. You can check your car’s bulb type or message us — we’ll help you find the right fit.</p>"
+          }
+        },
+        "accordions_pL3daF": {
+          "type": "accordions",
+          "settings": {
+            "question": "Are these lights legal to use on Indian roads?",
+            "answer": "<p>Yes, our LEDs are road-safe and meet brightness standards for daily driving. They are built for visibility without blinding others.</p>"
+          }
+        },
+        "accordions_d8WLWC": {
+          "type": "accordions",
+          "settings": {
+            "question": "How long do the lights last?",
+            "answer": "<p>Each bulb is built to last over <strong>50,000 hours</strong>, thanks to advanced cooling and durable design — no frequent replacements needed.</p>"
+          }
+        },
+        "accordions_kjNenL": {
+          "type": "accordions",
+          "settings": {
+            "question": "Can I install them myself?",
+            "answer": "<p>Absolutely. Our lights are <strong>plug & play</strong> — no wiring or tools needed. Most customers install them in 10–15 minutes.</p>"
+          }
+        },
+        "accordions_Eh99AV": {
+          "type": "accordions",
+          "settings": {
+            "question": "What if something goes wrong?",
+            "answer": "<p>No worries — we offer a <strong>14-day risk-free guarantee</strong> and <strong>fast replacements</strong>. Our support team is available 24/7 to help you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "accordions_XAWVeF",
+        "accordions_pL3daF",
+        "accordions_d8WLWC",
+        "accordions_kjNenL",
+        "accordions_Eh99AV"
+      ],
+      "name": "GM Faq Accordion",
+      "settings": {
+        "open": false,
+        "accordion_mode": true,
+        "title": "Got Questions? We Have The Answers",
+        "title_align": "center",
+        "title_margin": 1.2,
+        "section_width": 60,
+        "border_radius_inner": 6,
+        "section_bg": "#000000",
+        "inner_bg": "#000000",
+        "border_color": "#cacaca",
+        "title_color": "#ffffff",
+        "text_icon_color": "#ffffff",
+        "btn_bg": "#000000",
+        "activebtn_fontcolor": "#ffffff",
+        "answer_bg": "#000000",
+        "answer_text": "#ffffff",
+        "title_size": 2,
+        "title_size_mb": 1.5,
+        "question_size": 1.2,
+        "question_size_mb": 1,
+        "answer_size": 1.2,
+        "answer_size_mb": 1,
+        "icon_size": 1.4,
+        "icon_size_mb": 1.2,
+        "icon_width": 1.5,
+        "icon_width_mb": 1.5,
+        "tfont": "sans_serif_n4",
+        "qfont": "sans_serif_n4",
+        "afont": "sans_serif_n4",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "section_kUHAQ8": {
+      "type": "section",
+      "blocks": {
+        "text_cpTEBM": {
+          "type": "text",
+          "settings": {
+            "text": "<h2><strong>Not sure? Just send us a message.</strong></h2>",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground-heading)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_etUX7H": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "<p>Our team will connect with you soon with solutions to your problems and doubts.</p>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "paragraph",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "button_pxAnAh": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "Request A Callback",
+            "link": "shopify://pages/contact",
+            "open_in_new_tab": false,
+            "style_class": "button",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_cpTEBM",
+        "text_etUX7H",
+        "button_pxAnAh"
+      ],
+      "name": "t:names.pull_quote",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-2",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    },
+    "gm_animated_progress_bar_Ak4dtT": {
+      "type": "gm-animated-progress-bar",
+      "blocks": {
+        "progress_bar_WCNxad": {
+          "type": "progress-bar",
+          "settings": {
+            "bar_percentage": 93,
+            "bar_title": "Sharp Vision While Driving",
+            "bar_description": "Noticed a big improvement in visibility during night drives and bad weather."
+          }
+        },
+        "progress_bar_fEXtTF": {
+          "type": "progress-bar",
+          "settings": {
+            "bar_percentage": 79,
+            "bar_title": "Built to Last for Years",
+            "bar_description": "Stopped worrying about replacements — these bulbs last over 50,000 hours."
+          }
+        },
+        "progress_bar_m46bjc": {
+          "type": "progress-bar",
+          "settings": {
+            "bar_percentage": 64,
+            "bar_title": "Changed the Way They Drive",
+            "bar_description": "Made their car look better and feel safer with bright, stylish LED lighting."
+          }
+        },
+        "progress_bar_LnA46x": {
+          "type": "progress-bar",
+          "settings": {
+            "bar_percentage": 84,
+            "bar_title": "Felt Safer on the Road",
+            "bar_description": "Confident driving, thanks to clear visibility and brightness in any weather or time."
+          }
+        }
+      },
+      "block_order": [
+        "progress_bar_WCNxad",
+        "progress_bar_fEXtTF",
+        "progress_bar_m46bjc",
+        "progress_bar_LnA46x"
+      ],
+      "name": "GM Progress Bar",
+      "settings": {
+        "heading": "Why Night Driving Feels Safer Now",
+        "show_line": true,
+        "bottom_text": "*Results based on real studies.",
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "line_width": 24,
+        "line_height": 4,
+        "line_border_radius": 8,
+        "line_margin": 144,
+        "progress_bar_height_desktop": 16,
+        "progress_bar_height_mobile": 12,
+        "dimension_percentage": 54,
+        "dimension_percentage_mobile": 44,
+        "heading_fs_desktop": 32,
+        "heading_fs_mobile": 20,
+        "title_fs_desktop": 20,
+        "title_fs_mobile": 18,
+        "description_fs_desktop": 16,
+        "description_fs_mobile": 14,
+        "percentage_fs_desktop": 18,
+        "percentage_fs_mobile": 14,
+        "title_color": "#ffffff",
+        "content_title_color": "#282827",
+        "description_color": "#282827",
+        "percentage_number_color": "#ffffff",
+        "percentage_bg_color": "#db9242",
+        "progress_bar_color_one": "#db9242",
+        "progress_bar_color_two": "#db9242"
+      }
+    }
+  },
+  "order": [
+    "gm_autoplay_banner_VNiQ3H",
+    "marquee_QghnQn",
+    "gm_section_divider_PCgagb",
+    "section_RbhhRC",
+    "gm_section_divider_wNj8CG",
+    "gm_features_section_cDrkaj",
+    "gm_featured_text_Tj667k",
+    "product_list_fa6P9H",
+    "gm_section_divider_cLRkpf",
+    "gm_testimonial_slider_Jx964a",
+    "gm_section_divider_6ek8zY",
+    "gm_comparison_table_DxHHTf",
+    "section_RiXjwr",
+    "gm_faq_accordion_rYmnP9",
+    "section_kUHAQ8",
+    "gm_animated_progress_bar_Ak4dtT"
+  ]
+}

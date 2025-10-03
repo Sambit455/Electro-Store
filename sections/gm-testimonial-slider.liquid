@@ -1,0 +1,361 @@
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+{%- liquid
+  assign unique_id = section.id
+  assign main_heading = section.settings.main_heading
+  assign section_bg = section.settings.section_bg
+  assign testimonial_card_bg = section.settings.testimonial_bg
+  assign title_color = section.settings.title_color
+  assign top_star_color = section.settings.top_star_color
+  assign title_color_card = section.settings.title_color_card
+  assign text_color = section.settings.text_color
+  assign name_color = section.settings.name_text_color
+  assign star_colors = section.settings.star_color
+-%}
+
+<style>
+  .testimonial-slider-section-{{ unique_id }}  *,
+  .testimonial-slider-section-{{ unique_id }}  *::before,
+  .testimonial-slider-section-{{ unique_id }}  *::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .testimonial-slider-section-{{ unique_id }} {
+    width: 100%;
+    background: #fafafa;
+    padding-block: 50px;
+    padding-inline: 20px;
+    overflow: hidden;
+    background: {{ section_bg }};
+  }
+
+  .testimonial-top-content-{{ unique_id }} {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    row-gap: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .testimonial-heading-{{ unique_id }} {
+    font-size: 2rem;
+    letter-spacing: 1px;
+    text-shadow: 2px 3px 10px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    text-align: center;
+    text-transform: capitalize;
+    user-select: none;
+    color: {{ title_color }};
+  }
+
+  .top-star-ratings-{{ unique_id }} .top-stars{
+    font-size: 1rem;
+    color: {{ top_star_color }};
+  }
+  
+  .star-rating-text-{{ unique_id }} {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-left: 5px;
+    color: {{ title_color }};
+  }
+
+  .testimonial-container-{{ unique_id }} {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    row-gap: 20px;
+    width: 100%;
+    position: relative;
+  }
+
+  .testimonial-swiper-{{ unique_id }} {
+    width: 100%;
+    height: 100%;
+    padding: 20px 10px;
+  }
+
+  .swiper-slide-{{ unique_id }} {
+    width: 100%;
+    min-height: 220px;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.1), 0 0 10px 5px rgba(255, 255, 255, 0.2) ;
+    background: {{ testimonial_card_bg }};
+  }
+
+  .testimonial-content-{{ unique_id }} {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding-inline: 20px;
+    user-select: none;
+  }
+
+  .testimonial-content-{{ unique_id }} h2 {
+    font-size: 1.2rem;
+    text-align: center;
+    color: {{ title_color_card }};
+  }
+
+  .testimonial-content-{{ unique_id }} h2:first-letter {
+    text-transform: uppercase;
+  }
+
+  .testimonial-content-{{ unique_id }} p {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    text-align: center;
+    color: {{ text_color }};
+  }
+
+   .testimonial-content-{{ unique_id }} h4 {
+     font-size: 1rem;
+     text-align: center;
+     color: {{ name_color }};
+   }
+
+  .review-stars-{{ unique_id }} .content-stars{
+    font-size: 0.7rem;
+    color: {{ star_colors }};l
+  }
+
+  .testimonial-controls-{{ unique_id }} {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .testimonial-controls-{{ unique_id }} > div {
+    z-index: 10;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .testimonial-controls-{{ unique_id }} .testimonial-slider--prev--btn-{{ unique_id }} {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: -5px;
+  }
+
+    .testimonial-controls-{{ unique_id }} .testimonial-slider--next--btn-{{ unique_id }} {
+    position: absolute; 
+    top: 50%;
+    transform: translateY(-50%);
+    right: -5px;
+  }
+
+  .testimonial-arrow-{{ unique_id }} {
+    font-size: 2rem;
+  }
+
+  @media screen and (max-width: 749px){
+    .testimonial-heading-{{ unique_id }} {
+      font-size: 1.5rem;
+    }
+  }
+
+</style>
+
+
+<section class="testimonial-slider-section-{{ unique_id }}">
+  <div class="testimonial-top-content-{{ unique_id }}">
+    <h2 class="testimonial-heading-{{ unique_id }}">{{ main_heading }}</h2>
+    <div class="top-star-ratings-{{ unique_id }}">
+    {% for i in (1..5) %}
+      <i class="fa-solid fa-star top-stars"></i>
+    {% endfor %}
+    <span class="star-rating-text-{{ unique_id }}">4.8/5</span>
+    </div>
+  </div>
+  <div class="testimonial-container-{{ unique_id }}">
+    <div class="swiper testimonial-swiper-{{ unique_id }}">
+      <div class="swiper-wrapper swiper-wrapper-{{ unique_id }}">
+        <!-- testimonial slide -->
+        {% for block in section.blocks %}
+          {%- liquid 
+            assign heading = block.settings.heading
+            assign review = block.settings.review
+            assign name = block.settings.name
+          -%}
+        <div class="swiper-slide swiper-slide-{{ unique_id }}">
+          <div class="testimonial-content-{{ unique_id }}">
+            <h2>{{ heading }}</h2>
+            {{ review }}
+            <h4>{{ name }}</h4>
+            <div class="review-stars-{{ unique_id }}">
+            {% for i in (1..5) %}
+              <i class="fa-solid fa-star content-stars"></i>
+            {% endfor %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+        <!-- end testimonial slide -->
+    </div>
+        <!-- controls -->
+    <div class="testimonial-controls-{{ unique_id }}" id="testimonial-controls">
+      <div class="testimonial-slider--prev--btn-{{ unique_id }}">
+        <i class="fa-solid fa-circle-chevron-left testimonial-arrow-{{ unique_id }}"></i>
+      </div>
+      <div class="testimonial-slider--next--btn-{{ unique_id }}">
+        <i class="fa-solid fa-circle-chevron-right testimonial-arrow-{{ unique_id }}"></i>
+      </div>
+    </div>
+    <!-- end controls -->
+  </div>  
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer="defer"></script>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function (){
+    var swiper = new Swiper(".testimonial-swiper-{{ unique_id }}", {
+      slidesPerView: 1,
+      spaceBetween:  10,
+      speed: 500,
+      loop: true,
+      loopedSlides: {{ section.blocks.size }},
+      loopAdditionalSlides: 2,
+      preventClicks: true,
+      freeMode: false,
+      navigation: {
+        nextEl: ".testimonial-slider--next--btn-{{ unique_id }}",
+        prevEl: ".testimonial-slider--prev--btn-{{ unique_id }}"
+      },
+      breakpoints: {
+       750: {
+          slidesPerView: 1,
+          spaceBetween: 10
+        },
+        1024: {
+          slidesPerView: 2,
+          spaceBetween: 20
+        },
+        1600: {
+          slidesPerView: 3,
+          spaceBetween: 30
+        }
+      }
+    });
+  });
+</script>
+
+{% schema %}
+  {
+    "name": "GM Testimonial Slider",
+    "settings": [
+      {
+        "type": "text",
+        "id": "main_heading",
+        "label": "Main heading",
+        "default": "what our customers say"
+      },
+      {
+        "type": "header",
+        "content": "Color settings",
+        "info": "Customer the colors of this section"
+      },
+      {
+        "type": "color_background",
+        "id": "section_bg",
+        "label": "Section background",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "top_star_color",
+        "label": "Top star colors",
+        "default": "#FED000"
+      },
+      {
+        "type": "color_background",
+        "id": "testimonial_bg",
+        "label": "Testimonial card background",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Main Title text color",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "title_color_card",
+        "label": "Title text color testimonial card",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Review text color",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "star_color",
+        "label": "Star color",
+        "default": "#FED000"
+      },
+      {
+        "type": "color",
+        "id": "name_text_color",
+        "label": "Name text color",
+        "default": "#000"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Testimonial",
+        "type": "testimonial-slider",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading text",
+            "default": "customer review heading goes here"
+          },
+          {
+            "type": "richtext",
+            "id": "review",
+            "label": "Add review text",
+            "default": "<p>I recently purchased a [product] from [Store Name], and I couldn’t be happier with my online shopping experience. Their website was user-friendly, making it easy to find the perfect item. The checkout process was smooth, and I received my order promptly. </p>"
+          },
+          {
+            "type": "text",
+            "id": "name",
+            "label": "Customer name",
+            "default": "Genius Maker"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "GM Testimonial Slider"
+      }
+    ]
+  }
+{% endschema %}

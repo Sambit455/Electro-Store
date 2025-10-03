@@ -1,0 +1,584 @@
+
+
+
+{%- liquid
+  assign section_bg = section.settings.section_bg
+  assign content_bg = section.settings.content_bg
+  assign button_bg = section.settings.btn_bg
+  assign button_text = section.settings.btn_text
+  assign heading_color = section.settings.heading_color
+  assign paragraph_color = section.settings.pargraph_color
+  assign table_header_color = section.settings.table_header_color
+  assign table_body_color = section.settings.table_body_color
+  assign font_weight_heading = section.settings.font_weight_heading
+  assign font_weight_text = section.settings.font_weight_text
+  assign font_weight_btn = section.settings.font_weight_btn
+-%}
+{%- style -%}
+  .comparison-table-main-container-{{ section.id }}  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .comparison-table-main-container-{{ section.id }} {
+    width: 100%;
+    padding-block: 50px;
+    background: {{ section_bg }};
+  }
+
+  .comparison-section-{{ section.id }} {
+    background: {{ content_bg }};
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .content-wrapper-{{ section.id }} {
+    flex: 1;
+    min-width: 300px;
+    text-align: left;
+  }
+
+  .section-header-{{ section.id }} {
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .section-header-{{ section.id }} h2 {
+    font-size: 2rem;
+    font-weight: {{ font_weight_heading }};
+    color: {{ heading_color }};
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-header-{{ section.id }} h2:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    border-radius: 2px;
+  }
+
+  .section-description-{{ section.id }} {
+    font-size: 1.2rem;
+    font-weight: {{ font_weight_text }};
+    line-height: 1.7;
+    color: {{ paragraph_color }};
+    margin-bottom: 30px;
+  }
+
+  .comparison-table-{{ section.id }} {
+    flex: 1;
+    min-width: 300px;
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .comparison-table-{{ section.id }} th,
+  .comparison-table-{{ section.id }} td {
+    padding: 25px 20px;
+    text-align: center;
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+   .comparison-table-{{ section.id }} th {
+     color: {{ table_header_color }};
+   }
+
+   .comparison-table-{{ section.id }} td {
+     color: {{ table_body_color }};
+   }
+
+  .comparison-table-{{ section.id }} th:last-child,
+  .comparison-table-{{ section.id }} td:last-child {
+    border-right: none;
+  }
+
+  .table-header-{{ section.id }} {
+    background: #1a3a5f;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .feature-column-{{ section.id }} {
+    background: #f8f9fc;
+    text-align: left !important;
+    font-weight: 600;
+    color: #1a3a5f;
+    font-size: 1.1rem;
+    width: 35%;
+  }
+
+  .store-column-{{ section.id }} {
+    background: #f0f4f9;
+    font-weight: 700;
+    color: #1a3a5f;
+    font-size: 1.2rem;
+  }
+
+  .others-column-{{ section.id }} {
+    background: #f8f9fc;
+    font-weight: 700;
+    color: #718096;
+  }
+
+  .comparison-table-{{ section.id }} tbody tr {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .comparison-table-{{ section.id }} tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .checkmark-{{ section.id }} {
+    color: #38a169;
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+
+  .crossmark-{{ section.id }} {
+    color: #e53e3e;
+    font-size: 1rem;
+  }
+
+  .action-button-{{ section.id }} {
+    display: inline-block;
+    padding-block: 10px;
+    padding-inline: 30px;
+    background: {{ button_bg }};
+    color: {{ button_text }};
+    font-size: 1.4rem;
+    font-weight: {{ font_weight_btn }};
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(250, 208, 196, 0.6);
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .action-button-{{ section.id }}:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(250, 208, 196, 0.8);
+  }
+
+  .decoration-{{ section.id }} {
+    position: absolute;
+    z-index: 0;
+  }
+
+  .circle-{{ section.id }} {
+    width: 180px;
+    height: 180px;
+    border: 15px solid rgba(26, 58, 95, 0.03);
+    border-radius: 50%;
+    top: 50px;
+    left: -90px;
+  }
+
+  .square-{{ section.id }} {
+    width: 120px;
+    height: 120px;
+    border: 10px solid rgba(26, 58, 95, 0.03);
+    transform: rotate(45deg);
+    bottom: 30px;
+    right: -60px;
+  }
+
+  @media (max-width: 992px) {
+    .comparison-section-{{ section.id }} {
+      flex-direction: column;
+      padding: 40px 20px;
+    }
+
+    .content-wrapper-{{ section.id }} {
+      text-align: center;
+    }
+
+    .section-header-{{ section.id }} h2:after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-header-{{ section.id }} h2 {
+      font-size: 2.5rem;
+    }
+
+    .section-description-{{ section.id }} {
+      font-size: 1.1rem;
+    }
+
+    .comparison-table-{{ section.id }} th,
+    .comparison-table-{{ section.id }} td {
+      padding: 20px 15px;
+      font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section-header-{{ section.id }} h2 {
+      font-size: 1.5rem;
+    }
+
+    .action-button-{{ section.id }} { 
+      padding-block: 8px;
+      padding-inline: 20px;
+      font-size: 1.2rem;
+    }
+
+    .feature-column-{{ section.id }} {
+      width: 40%;
+      min-width: 120px;
+    }
+
+    .store-column-{{ section.id }},
+    .others-column-{{ section.id }} {
+      min-width: 100px;
+    }
+
+    .table-header-{{ section.id }} {
+      font-size: 1.2rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .section-header-{{ section.id }} h2 {
+      font-size: 1.5rem;
+    }
+
+    .section-description-{{ section.id }} {
+      font-size: 1rem;
+    }
+
+    .comparison-table-{{ section.id }} {
+      width: 100%;
+      table-layout: auto;
+    }
+
+    .comparison-table-{{ section.id }} th,
+    .comparison-table-{{ section.id }} td {
+      padding: 15px 10px;
+      font-size: 0.9rem;
+    }
+
+    .feature-column-{{ section.id }} {
+      min-width: 100px;
+    }
+
+    .store-column-{{ section.id }},
+    .others-column-{{ section.id }} {
+      min-width: 80px;
+    }
+  }
+{%- endstyle -%}
+<section class="comparison-table-main-container-{{ section.id }}">
+<div class="comparison-section-{{ section.id }}">
+  <div class="decoration-{{ section.id }} circle-{{ section.id }}"></div>
+  <div class="decoration-{{ section.id }} square-{{ section.id }}"></div>
+
+  <div class="content-wrapper-{{ section.id }}">
+    <div class="section-header-{{ section.id }}">
+      <h2>{{ section.settings.heading }}</h2>
+      <p class="section-description-{{ section.id }}">{{ section.settings.description }}</p>
+    </div>
+    <a href="{{ section.settings.button_link }}" class="action-button-{{ section.id }}">
+      {{ section.settings.button_text }}
+    </a>
+  </div>
+
+  <table class="comparison-table-{{ section.id }}">
+    <thead>
+      <tr>
+        <th class="table-header-{{ section.id }} feature-column-{{ section.id }}">{{ section.settings.column1_header }}</th>
+        <th class="table-header-{{ section.id }} store-column-{{ section.id }}">{{ section.settings.column2_header }}</th>
+        <th class="table-header-{{ section.id }} others-column-{{ section.id }}">{{ section.settings.column3_header }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for block in section.blocks %}
+        <tr>
+          <td class="feature-column-{{ section.id }}">{{ block.settings.feature }}</td>
+          <td class="store-column-{{ section.id }}">
+            {% if block.settings.my_store_has %}
+              <span class="checkmark-{{ section.id }}">✓</span>
+            {% endif %}
+          </td>
+          <td class="others-column-{{ section.id }}">
+            {% if block.settings.others_have %}
+              <span class="checkmark-{{ section.id }}">✓</span>
+            {% else %}
+              <span class="crossmark-{{ section.id }}">❌</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+</section>
+{% schema %}
+{
+  "name": "GM Comparison Table",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Color settings",
+      "info": "Change the colors here"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background color",
+      "default": "#fff0da"
+    },
+    {
+      "type": "color",
+      "id": "content_bg",
+      "label": "Content background color",
+      "default": "#fff0da"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button background color",
+      "default": "#BE6251"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "Button text color",
+      "default": "#FFF"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000"
+    },    
+    {
+      "type": "color",
+      "id": "pargraph_color",
+      "label": "Paragraph color",
+      "default": "#000"
+    },   
+    {
+      "type": "color",
+      "id": "table_header_color",
+      "label": "Table heading text color",
+      "default": "#000"
+    }, 
+    {
+      "type": "color",
+      "id": "table_body_color",
+      "label": "Table body text color",
+      "default": "#000"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "See the Difference"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Choose the ultimate upgrade in vehicle lighting, ensuring safety and confidence on every night drive with unparalleled brightness, durability, and longevity that leaves competitors in the dust."
+    },
+    {
+      "type": "text",
+      "id": "column1_header",
+      "label": "Column 1 Header",
+      "default": "Features"
+    },
+    {
+      "type": "text",
+      "id": "column2_header",
+      "label": "Column 2 Header",
+      "default": "My Store"
+    },
+    {
+      "type": "text",
+      "id": "column3_header",
+      "label": "Column 3 Header",
+      "default": "Others"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+      {
+        "type": "header",
+        "content": "Font weight settings",
+        "info": "Select the font weight"
+      },
+      {
+        "type": "select",
+        "id": "font_weight_heading",
+        "label": "Font weight heading",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "600",
+            "label": "Semi bold"
+          },
+          {
+            "value": "700",
+            "label": "Bold"
+          },
+          {
+            "value": "900",
+            "label": "Black"
+          }
+        ],
+        "default": "700"
+      },
+      {
+        "type": "select",
+        "id": "font_weight_text",
+        "label": "Font weight text",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "600",
+            "label": "Semi bold"
+          },
+          {
+            "value": "700",
+            "label": "Bold"
+          },
+          {
+            "value": "900",
+            "label": "Black"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "select",
+        "id": "font_weight_btn",
+        "label": "Font weight button text",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "600",
+            "label": "Semi bold"
+          },
+          {
+            "value": "700",
+            "label": "Bold"
+          },
+          {
+            "value": "900",
+            "label": "Black"
+          }
+        ],
+        "default": "600"
+      }  
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "feature",
+          "label": "Feature Text",
+          "default": "14000 Lumens"
+        },
+        {
+          "type": "checkbox",
+          "id": "my_store_has",
+          "label": "My Store Has This",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "others_have",
+          "label": "Others Have This",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Comparison Table",
+      "category": "Content",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "feature": "14000 Lumens"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature": "50,000 Hour Life"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature": "Energy Efficient"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature": "IP68 Waterproof"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature": "5G Cooling Tech"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

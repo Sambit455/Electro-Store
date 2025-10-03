@@ -1,0 +1,580 @@
+
+
+{%- liquid
+    assign unique_id = section.id 
+    assign padding_top = section.settings.padding_top
+    assign padding_bottom = section.settings.padding_bottom
+    assign section_bg = section.settings.section_bg
+    assign heading_color = section.settings.heading_color
+    assign subheading_color = section.settings.subheading_color
+    assign button_bg = section.settings.button_bg
+    assign button_text_color = section.settings.button_text_color
+    assign content_bg = section.settings.content_bg
+    assign content_color = section.settings.content_color
+    assign content_border_color = section.settings.content_border_color
+    assign big_line_color = section.settings.big_line_bg
+    assign small_line_color = section.settings.small_line_bg
+    assign heading = section.settings.heading
+    assign subheading = section.settings.subheading
+    assign btn_text = section.settings.btn_text
+    assign btn_link = section.settings.link
+    assign heading_fs_desktop = section.settings.heading_fs_desktop
+    assign heading_fs_mobile = section.settings.heading_fs_mobile
+    assign subheading_fs_desktop = section.settings.subheading_fs_desktop
+    assign subheading_fs_mobile = section.settings.subheading_fs_mobile
+    assign text_fs_desktop = section.settings.text_fs_desktop
+    assign text_fs_mobile = section.settings.text_fs_mobile
+    assign btn_fs_desktop = section.settings.btn_fs_desktop
+    assign btn_fs_mobile = section.settings.btn_fs_mobile
+    assign font_weight_heading = section.settings.font_weight_heading
+    assign font_weight_subheading = section.settings.font_weight_subheading
+    assign font_weight_text = section.settings.font_weight_text
+    assign font_weight_btn = section.settings.font_weight_btn
+    assign blocks_count = section.blocks.size
+-%}
+
+<style>
+  .grid-featured-text > *,
+  .grid-featured-text > *::before,
+  .grid-featured-text > *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .grid-featured-text-{{ unique_id }} {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: {{ section_bg }};
+    padding-top: {{ padding_top }}px;
+    padding-bottom: {{ padding_bottom }}px;
+  }
+
+  .section-content-{{ unique_id }} {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .heading-{{ unique_id }} {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    margin-bottom: 30px;
+  }
+
+  .heading-{{ unique_id }} h2 {
+    font-size: {{ heading_fs_desktop }}rem;
+    font-weight: {{ font_weight_heading }};
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    color: {{ heading_color }};
+  }
+
+  .subheading-{{ unique_id }} {
+    font-size: {{ subheading_fs_desktop }}rem;
+    font-weight: {{ font_weight_subheading }};
+    color: {{ subheading_color }};
+    text-align: center;
+    margin-bottom: 20px;
+    max-width: 800px;
+    line-height: 1.4;
+  }
+
+  .lines-{{ unique_id }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .big-line-{{ unique_id }} {
+    width: 7rem;
+    height: 3px;
+    background: {{ big_line_color }};
+  }
+
+  .small-line-{{ unique_id }} {
+    width: 5rem;
+    height: 3px;
+    background: {{ small_line_color }};
+  }
+
+  .content-wrapper-{{ unique_id }} {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .content-{{ unique_id }} {
+    flex: 1;
+    min-width: 250px;
+    max-width: 300px;
+    border: 1px solid {{ content_border_color }};
+    border-radius: 8px;
+    padding-block: 20px;
+    padding-inline: 15px;
+    background: {{ content_bg }};
+    text-align: center;
+  }
+
+  .content-{{ unique_id }} p {
+    font-size: {{ text_fs_desktop }}rem;
+    line-height: 1.4;
+    font-weight: {{ font_weight_text }};
+    color: {{ content_color }};
+  }
+
+  .featured-section-btn-{{ unique_id }} {
+    margin-top: 30px;
+    text-align: center;
+  }
+
+  .featured-section-btn-{{ unique_id }} a {
+    display: inline-block;
+    text-decoration: none;
+    color: {{ button_text_color }};
+    background: {{ button_bg }};
+    border-radius: 8px;
+    font-size: {{ btn_fs_desktop }}rem;
+    font-weight: {{ font_weight_btn }};
+    padding-block: 10px;
+    padding-inline: 30px;
+    transition: transform 0.3s ease;
+  }
+
+  .featured-section-btn-{{ unique_id }} a:hover {
+    transform: translateY(-3px);
+  }
+
+  /* Responsive adjustments */
+  @media only screen and (max-width: 1024px) {
+    .content-{{ unique_id }} {
+      min-width: calc(50% - 30px);
+      max-width: calc(50% - 30px);
+    }
+  }
+
+  @media only screen and (max-width: 749px) {
+    .grid-featured-text-{{ unique_id }} {
+      min-height: auto;
+      padding-inline: 20px;
+    }
+    
+    .content-wrapper-{{ unique_id }} {
+      gap: 15px;
+    }
+    
+    .content-{{ unique_id }} {
+      min-width: 100%;
+      max-width: 100%;
+    }
+
+    .heading-{{ unique_id }} {
+      margin-bottom: 20px;
+    }
+    
+    .heading-{{ unique_id }} h2 {
+      font-size: {{ heading_fs_mobile }}rem;
+      margin-bottom: 10px;
+    }
+
+    .subheading-{{ unique_id }} {
+      font-size: {{ subheading_fs_mobile }}rem;
+      margin-bottom: 15px;
+    }
+
+    .content-{{ unique_id }} p {
+      font-size: {{ text_fs_mobile }}rem;
+    }
+
+    .featured-section-btn-{{ unique_id }} {
+      margin-top: 10px;
+    }
+    .featured-section-btn-{{ unique_id }} a {
+      font-size: {{ btn_fs_mobile }}rem;  
+      padding-block: 8px;
+      padding-inline: 20px;
+    }
+  }
+</style>
+
+<section class="grid-featured-text-{{ unique_id }}">
+  <div class="section-content-{{ unique_id }}">
+    {% if heading != blank %}
+    <div class="heading-{{ unique_id }}">
+      <h2>{{ heading }}</h2>
+      {% if subheading != blank %}
+        <div class="subheading-{{ unique_id }}">{{ subheading }}</div>
+      {% endif %}
+      <div class="lines-{{ unique_id }}">
+        <div class="big-line-{{ unique_id }}"></div>
+        <div class="small-line-{{ unique_id }}"></div>
+      </div>
+    </div>
+    {% endif %}
+    
+    <div class="content-wrapper-{{ unique_id }}" >
+      {% for block in section.blocks %}
+        {% if block.settings.text != blank %}
+        <div class="content-{{ unique_id }}">
+          <p>{{ block.settings.text }}</p>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    
+    {% if btn_text != blank %}
+    <div class="featured-section-btn-{{ unique_id }}">
+      <a href="{{ btn_link }}">{{ btn_text }}</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "GM Featured text section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Heading text",
+        "info": "Add the main heading text here"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading text",
+        "default": "Your heading goes here"
+      },
+      {
+        "type": "richtext",
+        "id": "subheading",
+        "label": "Subheading text",
+        "default": "<p>Your subheading goes here</p>"
+      },
+      {
+        "type": "text",
+        "id": "btn_text",
+        "label": "Button text",
+        "default": "Try it now"
+      },
+      {
+        "type": "url",
+        "id": "link",
+        "label": "Link"
+      },
+      {
+        "type": "header",
+        "content": "Font size settings",
+        "info": "Adjust the font size"
+      },
+      {
+        "type": "range",
+        "id": "heading_fs_desktop",
+        "label": "Heading font size desktop",
+        "min": 1,
+        "max": 5,
+        "step": 0.2,
+        "default": 2,
+        "unit": "rem"
+      },
+      {
+        "type": "range",
+        "id": "heading_fs_mobile",
+        "label": "Heading font size mobile",
+        "min": 1,
+        "max": 3,
+        "step": 0.1,
+        "default": 1.5,
+        "unit": "rem"
+      },
+      {
+        "type": "range",
+        "id": "subheading_fs_desktop",
+        "label": "Subheading font size desktop",
+        "min": 0.8,
+        "max": 3,
+        "step": 0.1,
+        "default": 1.2,
+        "unit": "rem"
+      },
+      {
+        "type": "range",
+        "id": "subheading_fs_mobile",
+        "label": "Subheading font size mobile",
+        "min": 0.8,
+        "max": 2,
+        "step": 0.1,
+        "default": 1,
+        "unit": "rem"
+      },
+      {
+        "type": "range",
+        "id": "text_fs_desktop",
+        "label": "Text font size desktop",
+        "min": 1,
+        "max": 3,
+        "step": 0.1,
+        "default": 1.2,
+        "unit": "rem"
+      },
+      {
+        "type": "range",
+        "id": "text_fs_mobile",
+        "label": "Text font size mobile",
+        "min": 1,
+        "max": 3,
+        "step": 0.1,
+        "default": 1,
+        "unit": "rem"
+      },
+      {
+        "type": "range",
+        "id": "btn_fs_desktop",
+        "label": "Button text font size desktop",
+        "min": 1,
+        "max": 3,
+        "step": 0.1,
+        "default": 1.4,
+        "unit": "rem"
+      },
+      {
+        "type": "range",
+        "id": "btn_fs_mobile",
+        "label": "Button text font size mobile",
+        "min": 1,
+        "max": 3,
+        "step": 0.1,
+        "default": 1.2,
+        "unit": "rem"
+      },
+      {
+        "type": "header",
+        "content": "Font weight settings",
+        "info": "Select the font weight"
+      },
+      {
+        "type": "select",
+        "id": "font_weight_heading",
+        "label": "Font weight heading",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "600",
+            "label": "Semi bold"
+          },
+          {
+            "value": "700",
+            "label": "Bold"
+          },
+          {
+            "value": "900",
+            "label": "Black"
+          }
+        ],
+        "default": "700"
+      },
+      {
+        "type": "select",
+        "id": "font_weight_subheading",
+        "label": "Font weight subheading",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "500",
+            "label": "Medium"
+          },
+          {
+            "value": "600",
+            "label": "Semi bold"
+          },
+          {
+            "value": "700",
+            "label": "Bold"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "select",
+        "id": "font_weight_text",
+        "label": "Font weight text",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "600",
+            "label": "Semi bold"
+          },
+          {
+            "value": "700",
+            "label": "Bold"
+          },
+          {
+            "value": "900",
+            "label": "Black"
+          }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "select",
+        "id": "font_weight_btn",
+        "label": "Font weight button text",
+        "options": [
+          {
+            "value": "400",
+            "label": "Regular"
+          },
+          {
+            "value": "600",
+            "label": "Semi bold"
+          },
+          {
+            "value": "700",
+            "label": "Bold"
+          },
+          {
+            "value": "900",
+            "label": "Black"
+          }
+        ],
+        "default": "600"
+      },
+      {
+        "type": "header",
+        "content": "Color settings",
+        "info": "Add the colors for this section"
+      },
+      {
+        "type": "color_background",
+        "id": "section_bg",
+        "label": "Section background",
+        "default": "#FFF0DA"
+      },
+      {
+        "type": "color",
+        "id": "heading_color",
+        "label": "Heading color",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "subheading_color",
+        "label": "Sub Heading color",
+        "default": "#000"
+      },
+      {
+        "type": "color_background",
+        "id": "content_bg",
+        "label": "Text background",
+        "default": "#F7F9F2"
+      },
+      {
+        "type": "color_background",
+        "id": "button_bg",
+        "label": "Button background",
+        "default": "#BE6251"
+      },
+      {
+        "type": "color_background",
+        "id": "button_text_color",
+        "label": "Button text color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "alpha": true,
+        "id": "content_color",
+        "label": "Text color",
+        "default": "#282827"
+      },
+      {
+        "type": "color_background",
+        "id": "content_border_color",
+        "label": "Box border color",
+        "default": "#282827"
+      },
+      {
+        "type": "color_background",
+        "id": "big_line_bg",
+        "label": "Big line color",
+        "default": "#F7F9F2"
+      },
+      {
+        "type": "color_background",
+        "id": "small_line_bg",
+        "label": "Small line color",
+        "default": "#F7F9F2"
+      },
+      {
+        "type": "header",
+        "content": "Spacing settings",
+        "info": "Add padding, margin settings here"
+      },
+      {
+        "type": "range",
+        "id": "padding_top",
+        "label": "t:settings.padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 30,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "label": "t:settings.padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 30,
+        "unit": "px"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Text",
+        "type": "featured-text",
+        "settings": [
+          {
+            "type": "text",
+            "id": "text",
+            "label": "Text",
+            "default": "Add your text here"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "GM Featured text section",
+        "settings": {
+          "heading": "Your heading goes here",
+          "subheading": "<p>Your subheading goes here</p>"
+        }
+      }
+    ]
+  }
+{% endschema %}

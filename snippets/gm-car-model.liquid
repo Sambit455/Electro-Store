@@ -1,0 +1,119 @@
+
+
+{%- liquid
+  assign input_id = 'car-model-' | append: block.id
+  assign required = true
+-%}
+
+<div class="cmb-container" {{ block.shopify_attributes }}>
+  <label for="{{ input_id }}" class="cmb-label">
+     Your Car Brand & Model Name
+    {% if required %}<span class="cmb-required">*</span>{% endif %}
+  </label>
+  <input
+    type="text"
+    id="{{ input_id }}"
+    class="cmb-input"
+    placeholder="Enter your car model here"
+    required
+    data-car-model-input
+  >
+  <!-- Hidden input that actually gets submitted -->
+  <input
+    type="hidden"
+    name="properties[Car Model]"
+    data-car-model-hidden
+  >
+  <!-- Error message element - shown by default -->
+  <div class="cmb-error-message" style="color: #dc3545; margin-top: 8px; font-size: 13px;">
+    Please enter your car brand and model to continue
+  </div>
+</div>
+
+<script>
+function capitalizeWords(str) {
+  return str.replace(/\b\w+/g, function(word) {
+    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+  });
+}
+
+function handleCarModelField() {
+  const visibleInput = document.querySelector('[data-car-model-input]');
+  const hiddenInput = document.querySelector('[data-car-model-hidden]');
+  const addToCartBtn = document.querySelector('.add-to-cart-button');
+  const buyNowBtn = document.querySelector('.shopify-payment-button__button');
+  const errorMessage = document.querySelector('.cmb-error-message');
+  const form = document.querySelector('form[action="/cart/add"]');
+
+  if (!visibleInput || !hiddenInput || !addToCartBtn || !form) return;
+
+  function updateButtonsAndHiddenInput() {
+    const rawValue = visibleInput.value.trim();
+    const capitalized = capitalizeWords(rawValue);
+
+    hiddenInput.value = capitalized;
+
+    const hasValue = rawValue.length > 0;
+    addToCartBtn.disabled = !hasValue;
+    if (buyNowBtn) buyNowBtn.disabled = !hasValue;
+    
+    // Hide error message when value exists
+    if (errorMessage) {
+      errorMessage.style.display = hasValue ? 'none' : 'block';
+    }
+    
+    // Update input border
+    visibleInput.style.borderColor = hasValue ? '#ced4da' : '#dc3545';
+  }
+
+  // Initialize
+  updateButtonsAndHiddenInput();
+
+  // Update on input
+  visibleInput.addEventListener('input', updateButtonsAndHiddenInput);
+}
+
+document.addEventListener('DOMContentLoaded', handleCarModelField);
+window.addEventListener('pageshow', handleCarModelField);
+</script>
+
+{% style %}
+  .cmb-container {
+    margin-bottom: 16px;
+    font-family: inherit;
+  }
+  .cmb-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #fff;
+  }
+  .cmb-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dc3545; /* Red border by default */
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #fff;
+    background-color: transparent;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease-in-out;
+  }
+  .cmb-input:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  }
+  .cmb-required {
+    color: #dc3545;
+    margin-left: 2px;
+  }
+  .cmb-error-message {
+    color: #dc3545;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+{% endstyle %}

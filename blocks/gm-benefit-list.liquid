@@ -1,0 +1,327 @@
+{% comment %}
+
+---------------------------------------------------------
+Copyright © 2025 Genius Maker. All rights reserved.
+Unauthorized copying, modification, distribution, or use
+of this code or any portion of it, is strictly prohibited.
+Violators will be prosecuted to the fullest extent of the law.
+For inquiries or permissions, contact +91 9672 366 086
+---------------------------------------------------------
+
+{% endcomment %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+{% capture unique_id %}K49q95EF8FcF1bEEUWV3{% endcapture %}
+<style>
+  .iconic___text--container-{{ unique_id }} *,
+  .iconic___text--container-{{ unique_id }} *::before,
+  .iconic___text--container-{{ unique_id }} *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  .iconic___text--container-{{ unique_id }} {
+    width: 100%;
+    height: auto;
+  }
+
+  .benefit__list_heading-{{ unique_id }} {
+    font-size: {{ block.settings.heading_fs }}px; 
+    color: {{ block.settings.text_color }};
+    line-height: 1.3;
+    font-weight: 400;
+    margin-bottom: 10px; /* Added spacing */
+  }
+  
+  .icon__text-content-{{ unique_id }} {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px; /* Increased gap */
+    margin-bottom: 5px; /* Added spacing */
+  }
+
+  .iconic___text-{{ unique_id }} p {
+    color: {{ block.settings.text_color }};
+    font-weight: 400;
+    font-size: {{ block.settings.benefit_fs }}px;
+    line-height: 1.4;
+    display: flex;
+    align-items: center; /* Improved alignment */
+  }
+  
+  .iconic__svg_icon-{{ unique_id }} i.fa-solid,
+   .iconic__svg_icon-{{ unique_id }} i.fa-regular{
+        font-size: {{ block.settings.icon_size }}px;
+        color: {{ block.settings.icon_color }} !important;
+    }
+
+  @media only screen and (max-width: 749px){
+    .iconic___text-{{ unique_id }} p {
+      font-size: {{ block.settings.benefit_fs_mobile }}px;
+    }
+  }
+
+</style>
+
+<div class="iconic___text--container-{{ unique_id }}"> 
+  {% if block.settings.benefit_heading != blank %}
+    <div class="benefit__list_heading-{{ unique_id }}">
+      {{ block.settings.benefit_heading }}
+    </div>
+  {% endif %}  
+  
+  <!-- BENEFIT 1 -->
+  <div class="icon__text-content-{{ unique_id }}">
+    {% if block.settings.benefit_icon_1 != blank %}
+      <div class="iconic__svg_icon-{{ unique_id }}"> 
+          {{ block.settings.benefit_icon_1 }} 
+      </div>  
+    {% endif %}
+    {% if block.settings.benefit_1 != blank %}
+      <div class="iconic___text-{{ unique_id }}">
+        <p>{{ block.settings.benefit_1 }}</p>
+      </div> 
+    {% endif %}
+  </div>
+
+  <!-- BENEFIT 2 -->
+  <div class="icon__text-content-{{ unique_id }}">
+    {% if block.settings.benefit_icon_2 != blank %}
+      <div class="iconic__svg_icon-{{ unique_id }}"> 
+          {{ block.settings.benefit_icon_2 }} 
+      </div>  
+    {% endif %}
+    {% if block.settings.benefit_2 != blank %}
+      <div class="iconic___text-{{ unique_id }}">
+        <p>{{ block.settings.benefit_2 }}</p>
+      </div> 
+    {% endif %}
+  </div>
+
+  <!-- BENEFIT 3 -->
+  <div class="icon__text-content-{{ unique_id }}">       
+    {% if block.settings.benefit_icon_3 != blank %}
+      <div class="iconic__svg_icon-{{ unique_id }}">
+          {{ block.settings.benefit_icon_3 }} 
+      </div>  
+    {% endif %}
+    {% if block.settings.benefit_3 != blank %}
+      <div class="iconic___text-{{ unique_id }}"> 
+        <p>{{ block.settings.benefit_3 }}</p>
+      </div> 
+    {% endif %}
+  </div>
+
+<div class="icon__text-content-{{ unique_id }}">     
+  {% if block.settings.benefit_icon_4 != blank %}
+     <div class="iconic__svg_icon-{{ unique_id }}"> 
+        {{ block.settings.benefit_icon_4 }} 
+    </div>  
+  {% endif %}
+    {% if block.settings.benefit_4 != blank %}
+    <div class="iconic___text-{{ unique_id }}">
+       <p>{{ block.settings.benefit_4 }}</p>
+    </div> 
+  {% endif %}
+</div>
+
+<div class="icon__text-content-{{ unique_id }}">        
+  {% if block.settings.benefit_icon_5 != blank %}
+    <div class="iconic__svg_icon-{{ unique_id }}"> 
+        {{ block.settings.benefit_icon_5 }} 
+    </div>  
+  {% endif %}
+    {% if block.settings.benefit_5 != blank %}
+    <div class="iconic___text-{{ unique_id }}">
+       <p>{{ block.settings.benefit_5 }}</p>
+    </div> 
+  {% endif %}
+ </div>
+          
+<div class="icon__text-content-{{ unique_id }}">
+  {% if block.settings.benefit_icon_6 != blank %}
+   <div class="iconic__svg_icon-{{ unique_id }}"> 
+        {{ block.settings.benefit_icon_6 }} 
+    </div>    
+  {% endif %}
+    {% if block.settings.benefit_6 != blank %}
+    <div class="iconic___text-{{ unique_id }}">
+       <p>{{ block.settings.benefit_6 }}</p>
+    </div> 
+  {% endif %}
+ </div>
+  
+ <div class="icon__text-content-{{ unique_id }}">
+    {% if block.settings.benefit_icon_7 != blank %}
+     <div class="iconic__svg_icon-{{ unique_id }}">
+         {{ block.settings.benefit_icon_7 }}
+      </div>    
+    {% endif %}
+    {% if block.settings.benefit_7 != blank %}
+      <div class="iconic___text-{{ unique_id }}">
+         <p>{{ block.settings.benefit_7 }}</p>
+      </div> 
+    {% endif %}
+  </div>
+  
+</div> 
+
+{% schema %}
+  {
+    "name": "GM Benfit List",
+    "tag": null,
+    "settings": [
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text color",
+        "default": "#282827"
+      },
+      {
+        "type": "color",
+        "id": "icon_color",
+        "label": "Icon color",
+        "default": "#282827"
+      },
+      {
+        "type": "range",
+        "id": "heading_fs",
+        "label": "Heading font size",
+        "min": 2,
+        "max": 30,
+        "step": 2,
+        "default": 16,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "benefit_fs",
+        "label": "Text font size",
+        "min": 2,
+        "max": 30,
+        "step": 2,
+        "default": 14,
+        "unit": "px"
+      }, 
+      {
+        "type": "range",
+        "id": "benefit_fs_mobile",
+        "label": "Text font size mobile",
+        "min": 2,
+        "max": 30,
+        "step": 2,
+        "default": 12,
+        "unit": "px"
+      }, 
+      {
+        "type": "range",
+        "id": "icon_size",
+        "label": "Icon size",
+        "min": 2,
+        "max": 30,
+        "step": 2,
+        "default": 14,
+        "unit": "px"
+      }, 
+      {
+        "type": "richtext",
+        "id": "benefit_heading",
+        "label": "Benefit Heading",
+        "default": "<h3>Enter Your Heading Text Here</h3>"
+      },
+      {
+        "type": "text",
+        "id": "benefit_1",
+        "label": "Benefit 1",
+        "default": "List benefit here"
+      },
+      {
+        "type": "html",
+        "id": "benefit_icon_1",
+        "label": "Benefit 1 Icon",
+        "info": "Enter the font awesome complete element. Eg. <i class='classname'></i>"
+      },
+      {
+        "type": "text",
+        "id": "benefit_2",
+        "label": "Benefit 2",
+        "default": "List benefit here"
+      },
+      {
+        "type": "html",
+        "id": "benefit_icon_2",
+        "label": "Benefit 2 Icon",
+        "info":"Enter the font awesome complete element. Eg. <i class='classname'></i>p"
+      },
+      {
+        "type": "text",
+        "id": "benefit_3",
+        "label": "Benefit 3",
+        "default": "List benefit here"
+      },
+      {
+        "type": "html",
+        "id": "benefit_icon_3",
+        "label": "Benefit 3 Icon",
+        "info": "Enter the font awesome complete element. Eg. <i class='classname'></i>"
+      },
+      {
+        "type": "text",
+        "id": "benefit_4",
+        "label": "Benefit 4",
+        "default": "List benefit here"
+      },
+      {
+        "type": "html",
+        "id": "benefit_icon_4",
+        "label": "Benefit 4 Icon",
+        "info": "Enter the font awesome complete element. Eg. <i class='classname'></i>"
+      },
+      {
+        "type": "text",
+        "id": "benefit_5",
+        "label": "Benefit 5",
+        "default": "List benefit here"
+      },
+      {
+        "type": "html",
+        "id": "benefit_icon_5",
+        "label": "Benefit 5 Icon",
+        "info": "Enter the font awesome complete element. Eg. <i class='classname'></i>"
+      },
+      {
+        "type": "text",
+        "id": "benefit_6",
+        "label": "Benefit 6",
+        "default": "List benefit here"
+      },
+      {
+        "type": "html",
+        "id": "benefit_icon_6",
+        "label": "Benefit 6 Icon",
+        "info": "Enter the font awesome complete element. Eg. <i class='classname'></i>"
+      },
+      {
+        "type": "text",
+        "id": "benefit_7",
+        "label": "Benefit 7",
+        "default": "List benefit here"
+      },
+      {
+        "type": "html",
+        "id": "benefit_icon_7",
+        "label": "Benefit 7 Icon",
+        "info": "Enter the font awesome complete element. Eg. <i class='classname'></i>"
+      }
+    ],
+    "presets": [
+      {
+        "name": "GM Benefit list"
+      }
+    ]
+    
+  }
+{% endschema %}
+

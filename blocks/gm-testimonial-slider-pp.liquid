@@ -1,0 +1,534 @@
+
+
+{%- liquid
+  assign unique_id = block.id
+-%}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<style>
+      .testimonial-container-pp-{{ unique_id }},
+      .testimonial-container-pp-{{ unique_id }} *,
+      .testimonial-container-pp-{{ unique_id }} *::before,
+      .testimonial-container-pp-{{ unique_id }} *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .testimonial-container-pp-{{ unique_id }} {
+        width: 100%;
+        background: transparent;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .testimonial-swiper-{{ unique_id }} {
+        width: 100%;
+        height: 100%;
+        padding: 5px 8px;
+        margin-inline: 10px;
+      }
+
+      .testimonial-swiper-slide-{{ unique_id }} {
+        width: 100%;
+        height: auto;
+        overflow: hidden;
+      }
+
+      .testimonial-content-{{ unique_id }} {
+        display: grid;
+        grid-template-columns: auto;
+        grid-template-rows: auto;
+        grid-template-areas: 
+        "i c r";
+        align-items: center;
+        column-gap: 20px;
+      }
+
+      .image-wrapper-{{ unique_id }} {
+        width: 80px;
+        height: 80px;
+        padding: 3px;
+        aspect-ratio: 1/1;
+        border-radius: 50%;
+        grid-area: i;
+      }
+
+      .image-wrapper-{{ unique_id }} .testimonial-img-{{ unique_id }} {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 2px 3px rgba(255, 255, 255, 0.5),
+          0 0 3px 3px rgba(0, 0, 0, 0.2);
+      }
+
+      .customer-info-content-{{ unique_id }} {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        grid-area: c;
+      }
+
+      .customer-info-content-{{ unique_id }} {
+         h4 {
+             font-size: 1rem;
+             color: {{ block.settings.heading_color }};
+           } 
+        }
+
+      .review-{{ unique_id }} {
+        grid-area: r;
+      }
+
+      .review-{{ unique_id }} {
+        p {
+          font-size: 1rem;
+          line-height: 1.4;
+          font-style: italic;
+          font-weight: 400;
+          color: {{ block.settings.text_color }};
+        }
+      }
+
+     .star-icons-{{ unique_id }} {
+       i {
+          font-size: 0.7rem;
+          color: {{ block.settings.star_color }};
+       }
+     }
+
+    .location-{{ unique_id }} {
+      i {
+        font-size: 0.7rem;
+        color: {{ block.settings.location_color }};
+      }
+      span {
+        font-size: 0.8rem;
+        color: {{ block.settings.location_text_color }};
+      }
+    }
+
+      .controls-{{ unique_id }} > div {
+        z-index: 10;
+        cursor: pointer;
+        pointer-events: auto;
+      }
+
+      .prev-{{ unique_id }},
+      .next-{{ unique_id }} {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: {{ block.settings.arrow_bg }};
+        border-radius: 50%;
+        padding: 8px;
+      }
+
+      .prev-{{ unique_id }} {
+        left: 0px;
+      }
+
+      .next-{{ unique_id }} {
+        right: 0px;
+      }
+
+    .controls-{{ unique_id }} {
+      svg {
+        stroke-width: 5px;
+        color: {{ block.settings.arrow_color }};
+        width: 10px;
+        height: 10px;
+      }
+    }
+
+    @media screen and (max-width: 992px){
+    .customer-info-content-{{ unique_id }} {
+         h4 {
+             font-size: 0.8rem;
+           } 
+        }
+
+      .review-{{ unique_id }} {
+        p {
+          font-size: 0.8rem;
+        }
+      }
+    }
+
+      @media screen and (max-width: 749px) {
+        .testimonial-content-{{ unique_id }} {
+          grid-template-columns: auto 1fr;
+          grid-template-rows: auto auto;
+          grid-template-areas:
+            "i r"
+            "i c";
+          align-items: start;
+          column-gap: 10px;
+        }
+
+        .image-wrapper-{{ unique_id }} {
+          grid-area: i;
+          align-self: center;
+          justify-self: center;
+          width: 60px;
+          height: 60px;
+        }
+
+        .customer-info-content-{{ unique_id }} {
+          margin-top: 10px;
+        }
+
+        .customer-info-content-{{ unique_id }} {
+          h4 {
+            font-size: 0.9rem;
+            margin-top: 5px;
+          }
+        }
+
+        .review-{{ unique_id }} {
+          position: relative;
+        }
+
+        .review-{{ unique_id }} p {
+          font-size: 0.7rem;
+        }
+
+        .review-{{ unique_id }}::after {
+          content: "";
+          position: absolute;
+          width: 80%;
+          height: 1px;
+          background: {{ block.settings.divider }};
+          left: 0;
+          bottom: -8px;
+          margin: auto;
+          margin-top: 8px;
+        }
+      }
+    </style>
+
+    {% capture star_icon %}
+       <i class="fa-solid fa-star"></i>
+    {% endcapture %}
+    {% capture map_icon %}
+      <i class="fa-solid fa-location-dot"></i>
+    {% endcapture %}
+    {% capture left_arrow %}
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" stroke-width="3">
+        <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
+      </svg>
+    {% endcapture %}
+    {% capture right_arrow %}
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" stroke-width="3">
+          <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
+        </svg>
+    {% endcapture %}
+
+    <div class="testimonial-container-pp-{{ unique_id }}">
+      <div class="swiper testimonial-swiper-{{ unique_id }}">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div class="swiper-slide testimonial-swiper-slide-{{ unique_id }}">
+            <div class="testimonial-content-{{ unique_id }}">
+              <div class="image-wrapper-{{ unique_id }}">
+                {% if block.settings.customer_image_1 %}
+                <img
+                  src="{{ block.settings.customer_image_1 | image_url: width: 80, height: 80  }}"
+                  alt=""
+                  class="testimonial-img-{{ unique_id }}"
+                  width="80"
+                  height="80"
+                />
+                {% endif %}
+              </div>
+              <div class="customer-info-content-{{ unique_id }}">
+                <h4>{{ block.settings.customer_name_1 }}</h4>
+                <span class="star-icons-{{ unique_id }}">
+                  {% for star in (1..5) %}
+                    {{ star_icon }}
+                  {% endfor %}
+                </span>
+                <span class="location-{{ unique_id }}">{{ map_icon }}<span>{{ block.settings.customer_city_1 }}</span></span>
+              </div>
+              <div class="review-{{ unique_id }}">
+                <p>{{ block.settings.customer_review_1 }}</p>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="swiper-slide testimonial-swiper-slide-{{ unique_id }}">
+            <div class="testimonial-content-{{ unique_id }}">
+              <div class="image-wrapper-{{ unique_id }}">
+                {% if block.settings.customer_image_2 %}
+                <img
+                  src="{{ block.settings.customer_image_2 | image_url: width: 80, height: 80  }}"
+                  alt=""
+                  class="testimonial-img-{{ unique_id }}"
+                  width="80"
+                  height="80"
+                />
+                {% endif %}
+              </div>
+              <div class="customer-info-content-{{ unique_id }}">
+                <h4>{{ block.settings.customer_name_2 }}</h4>
+                <span class="star-icons-{{ unique_id }}">
+                  {% for star in (1..5) %}
+                    {{ star_icon }}
+                  {% endfor %}
+                </span>
+                <span class="location-{{ unique_id }}">{{ map_icon }}<span>{{ block.settings.customer_city_2 }}</span></span>
+              </div>
+              <div class="review-{{ unique_id }}">
+                <p>{{ block.settings.customer_review_2 }}</p>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="swiper-slide testimonial-swiper-slide-{{ unique_id }}">
+            <div class="testimonial-content-{{ unique_id }}">
+              <div class="image-wrapper-{{ unique_id }}">
+                {% if block.settings.customer_image_3 %}
+                <img
+                  src="{{ block.settings.customer_image_3 | image_url: width: 80, height: 80  }}"
+                  alt=""
+                  class="testimonial-img-{{ unique_id }}"
+                  width="80"
+                  height="80"
+                />
+                {% endif %}
+              </div>
+              <div class="customer-info-content-{{ unique_id }}">
+                <h4>{{ block.settings.customer_name_3 }}</h4>
+                <span class="star-icons-{{ unique_id }}">
+                  {% for star in (1..5) %}
+                    {{ star_icon }}
+                  {% endfor %}
+                </span>
+                <span class="location-{{ unique_id }}">{{ map_icon }}<span>{{ block.settings.customer_city_3 }}</span></span>
+              </div>
+              <div class="review-{{ unique_id }}">
+                <p>{{ block.settings.customer_review_3 }}</p>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 4 -->
+          <div class="swiper-slide testimonial-swiper-slide-{{ unique_id }}">
+            <div class="testimonial-content-{{ unique_id }}">
+              <div class="image-wrapper-{{ unique_id }}">
+                {% if block.settings.customer_image_4 %}
+                <img
+                  src="{{ block.settings.customer_image_4 | image_url: width: 80, height: 80  }}"
+                  alt=""
+                  class="testimonial-img-{{ unique_id }}"
+                  width="80"
+                  height="80"
+                />
+                {% endif %}
+              </div>
+              <div class="customer-info-content-{{ unique_id }}">
+                <h4>{{ block.settings.customer_name_4 }}</h4>
+                <span class="star-icons-{{ unique_id }}">
+                  {% for star in (1..5) %}
+                    {{ star_icon }}
+                  {% endfor %}
+                </span>
+                <span class="location-{{ unique_id }}">{{ map_icon }}<span>{{ block.settings.customer_city_4 }}</span></span>
+              </div>
+              <div class="review-{{ unique_id }}">
+                <p>{{ block.settings.customer_review_4 }}</p>
+              </div>
+            </div>
+          </div>
+          <!-- End of slides -->
+        </div>
+      </div>
+         <div class="controls-{{ unique_id }}">
+          <div class="next-{{ unique_id }}">{{ right_arrow }}</div>
+          <div class="prev-{{ unique_id }}">{{ left_arrow }}</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer="defer"></script>
+          
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var swiper = new Swiper(".testimonial-swiper-{{ unique_id }}", {
+          slidesPerView: 1,
+          spaceBetween: 10,
+          speed: 400,
+          loop: true,
+          freeMode: false,
+          preventClicks: true,
+          navigation: {
+            nextEl: ".next-{{ unique_id }}",
+            prevEl: ".prev-{{ unique_id }}",
+          },
+        });
+      });
+    </script>
+{% schema %}
+  {
+    "name": "GM Testimonial Slider PP",
+    "tag": null,
+    "settings": [
+      {
+       "type": "image_picker",
+        "id": "customer_image_1",
+        "label": "Customer image"
+      },
+      {
+        "type": "text",
+        "id": "customer_name_1",
+        "label": "Customer name",
+        "default": "John Doe"
+      },
+      {
+        "type": "text",
+        "id": "customer_city_1",
+        "label": "Customer city",
+        "default": "Jaipur"
+      },
+      {
+        "type": "textarea",
+        "id": "customer_review_1",
+        "label": "Customer review",
+        "default": "I'm very happy that I bought this product from Shop name. Fast shipping and great packaging."
+      },
+      {
+       "type": "image_picker",
+        "id": "customer_image_2",
+        "label": "Customer image"
+      },
+      {
+        "type": "text",
+        "id": "customer_name_2",
+        "label": "Customer name",
+        "default": "John Doe"
+      },
+      {
+        "type": "text",
+        "id": "customer_city_2",
+        "label": "Customer city",
+        "default": "Jaipur"
+      },
+      {
+        "type": "textarea",
+        "id": "customer_review_2",
+        "label": "Customer review",
+        "default": "I'm very happy that I bought this product from Shop name. Fast shipping and great packaging."
+      },
+      {
+       "type": "image_picker",
+        "id": "customer_image_3",
+        "label": "Customer image"
+      },
+      {
+        "type": "text",
+        "id": "customer_name_3",
+        "label": "Customer name",
+        "default": "John Doe"
+      },
+      {
+        "type": "text",
+        "id": "customer_city_3",
+        "label": "Customer city",
+        "default": "Jaipur"
+      },
+      {
+        "type": "textarea",
+        "id": "customer_review_3",
+        "label": "Customer review",
+        "default": "I'm very happy that I bought this product from Shop name. Fast shipping and great packaging."
+      },
+      {
+       "type": "image_picker",
+        "id": "customer_image_4",
+        "label": "Customer image"
+      },
+      {
+        "type": "text",
+        "id": "customer_name_4",
+        "label": "Customer name",
+        "default": "John Doe"
+      },
+      {
+        "type": "text",
+        "id": "customer_city_4",
+        "label": "Customer city",
+        "default": "Jaipur"
+      },
+      {
+        "type": "textarea",
+        "id": "customer_review_4",
+        "label": "Customer review",
+        "default": "I'm very happy that I bought this product from Shop name. Fast shipping and great packaging."
+      },
+      {
+        "type": "header",
+        "content": "Color settings",
+        "info": "Customize the colors of this block"
+      },
+      {
+        "type": "color",
+        "id": "heading_color",
+        "label": "Heading text color",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Review text color",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "star_color",
+        "label": "Star color",
+        "default": "#FFE503"
+      },
+      {
+        "type": "color",
+        "id": "location_color",
+        "label": "Location icon color",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "location_text_color",
+        "label": "Location text color",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "arrow_bg",
+        "label": "Arrow background color",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "arrow_color",
+        "label": "Arrow color",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "alpha": true,
+        "id": "divider",
+        "label": "Divider color mobile",
+        "default": "#000"
+      }
+    ],
+    "presets": [
+      {
+        "name": "GM Testimonial Slider PP"
+      }
+    ]
+  }
+{% endschema %}
+
+ 

@@ -1,0 +1,704 @@
+
+{%- liquid
+  if section.settings.flip_horizontal
+    assign scaleX = 'scaleX(-1)'
+  else
+    assign scaleX = 'scaleX(1)'
+  endif
+
+  if section.settings.flip_vertical
+    assign scaleY = 'scaleY(-1)'
+  else
+    assign scaleY = 'scaleY(1)'
+  endif
+-%}
+
+{% style %}
+  .s-d-container--{{ section.id }} * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .section-wrapper--{{ section.id }} {
+    position: relative;
+    --background-color: {{ section.settings.background_color }};
+    --shape-color: {{ section.settings.shape_color }};
+    margin: -5px;
+  }
+
+  .section-wrapper--{{ section.id }}::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: calc(100% - 1px);
+    top: -1px;
+    z-index: -1;
+    width: 100%;
+    background: var(--background-color);
+  }
+
+  .s-d-container--{{ section.id }} {
+    --max-height: 150px;
+    background: none;
+    position: relative;
+    overflow: hidden;
+    transform: translateY(0px);
+    color: var(--shape-color);
+  }
+
+  .s-d-container--{{ section.id }} svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    max-height: var(--max-height);
+  }
+
+  .s-d-container--{{ section.id }} svg.sep1 {
+    max-height: none;
+  }
+
+  .waves-animated-1 {
+    --max-height: 3rem;
+    margin: 0;
+  }
+
+  .scroll-effect1 > use {
+    animation: loop-animation1 10s linear infinite;
+  }
+
+  .scroll-effect2 > use {
+    animation: loop-animation2 8s linear infinite;
+    opacity: 0.4;
+  }
+
+  .scroll-effect3 > use {
+    animation: loop-animation3 6s linear infinite;
+    opacity: 0.3;
+  }
+
+  .scroll-effect4 > use {
+    animation: loop-animation4 4s linear infinite;
+    opacity: 0.2;
+  }
+
+  @keyframes loop-animation1 {
+    0% {
+      transform: translate(85px, 0%);
+    }
+    100% {
+      transform: translate(-90px, 0%);
+    }
+  }
+
+  @keyframes loop-animation2 {
+    0% {
+      transform: translate(-90px, 0%);
+    }
+    100% {
+      transform: translate(85px, 0%);
+    }
+  }
+
+  @keyframes loop-animation3 {
+    0% {
+      transform: translate(85px, 0%);
+    }
+    100% {
+      transform: translate(-90px, 0%);
+    }
+  }
+
+  @keyframes loop-animation4 {
+    0% {
+      transform: translate(-90px, 0%);
+    }
+    100% {
+      transform: translate(85px, 0%);
+    }
+  }
+
+  .s-d-main-container--{{ section.id }} {
+    transform: {{ scaleX }} {{ scaleY }};
+    background: var(--background-color);
+  }
+
+  .section-{{ section.id }}-top-padding {
+    height: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    background: {% if section.settings.flip_vertical %}{{ section.settings.shape_color }}{% else %}{{ section.settings.background_color }}{% endif %};
+  }
+
+  .section-{{ section.id }}-bottom-padding {
+    height: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    background: {% if section.settings.flip_vertical %}{{ section.settings.background_color }}{% else %}{{ section.settings.shape_color }}{% endif %};
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-top-padding {
+      height: {{ section.settings.padding_top }}px;
+    }
+    .section-{{ section.id }}-bottom-padding {
+      height: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  @media screen and (min-width: 1000px) {
+    .waves-animated-1 {
+      --max-height: 6rem;
+    }
+  }
+{% endstyle %}
+
+<div class="section-{{ section.id }}-top-padding"></div>
+<div class="section-wrapper--{{ section.id }} s-d-main-container--{{ section.id }}">
+  <div class="s-d-container--{{ section.id }}">
+    {% case section.settings.shape %}
+      {% when 'half_circle' %}
+        <svg
+          id="bigHalfCircle"
+          xmlns="http://www.w3.org/2000/svg"
+          version="1.1"
+          width="100%"
+          height="200"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0 100 C40 0 60 0 100 100 Z"/>
+        </svg>
+      {% when 'triangle' %}
+        <svg
+          id="bigTriangleColor"
+          xmlns="http://www.w3.org/2000/svg"
+          version="1.1"
+          width="100%"
+          height="200"
+          viewBox="0 0 100 102"
+          preserveAspectRatio="none"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0 0 L50 100 L100 0 Z" />
+        </svg>
+      {% when 'triangle_shadow' %}
+        <svg
+          id="bigTriangleShadow"
+          xmlns="http://www.w3.org/2000/svg"
+          version="1.1"
+          width="100%"
+          height="200"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          <path style="opacity:1" fill="currentColor" id="trianglePath1" d="M0 0 L50 100 L100 0 Z" />
+          <path style="opacity:0.5" fill="currentColor" id="trianglePath2" d="M50 100 L100 40 L100 0 Z" />
+        </svg>
+      {% when 'diagonal_1' %}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 360 32"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+        >
+          <polygon fill="currentColor" points="0 29.91 0 32 360 32 360 0 0 29.91"/>
+        </svg>
+      {% when 'diagonal_2' %}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1440 256"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+          style="--max-height: 200px;"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0,288L1440,64L1440,320L0,320Z"></path>
+        </svg>
+      {% when 'circle_wave' %}
+        <svg
+          preserveAspectRatio="xMidYMax meet"
+          class="svg-separator sep1"
+          viewBox="0 0 1600 100"
+          style=""
+          data-height="100"
+          width="100%"
+          height="200"
+        >
+          <path fill="currentColor" style="opacity: 1;" d="M1040,56c0.5,0,1,0,1.6,0c-16.6-8.9-36.4-15.7-66.4-15.7c-56,0-76.8,23.7-106.9,41C881.1,89.3,895.6,96,920,96C979.5,96,980,56,1040,56z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M1699.8,96l0,10H1946l-0.3-6.9c0,0,0,0-88,0s-88.6-58.8-176.5-58.8c-51.4,0-73,20.1-99.6,36.8c14.5,9.6,29.6,18.9,58.4,18.9C1699.8,96,1699.8,96,1699.8,96z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M1400,96c19.5,0,32.7-4.3,43.7-10c-35.2-17.3-54.1-45.7-115.5-45.7c-32.3,0-52.8,7.9-70.2,17.8c6.4-1.3,13.6-2.1,22-2.1C1340.1,56,1340.3,96,1400,96z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M320,56c6.6,0,12.4,0.5,17.7,1.3c-17-9.6-37.3-17-68.5-17c-60.4,0-79.5,27.8-114,45.2c11.2,6,24.6,10.5,44.8,10.5C260,96,259.9,56,320,56z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M680,96c23.7,0,38.1-6.3,50.5-13.9C699.6,64.8,679,40.3,622.2,40.3c-30,0-49.8,6.8-66.3,15.8c1.3,0,2.7-0.1,4.1-0.1C619.7,56,620.2,96,680,96z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M-40,95.6c28.3,0,43.3-8.7,57.4-18C-9.6,60.8-31,40.2-83.2,40.2c-14.3,0-26.3,1.6-36.8,4.2V106h60V96L-40,95.6z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M504,73.4c-2.6-0.8-5.7-1.4-9.6-1.4c-19.4,0-19.6,13-39,13c-19.4,0-19.5-13-39-13c-14,0-18,6.7-26.3,10.4C402.4,89.9,416.7,96,440,96C472.5,96,487.5,84.2,504,73.4z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M1205.4,85c-0.2,0-0.4,0-0.6,0c-19.5,0-19.5-13-39-13s-19.4,12.9-39,12.9c-0,0-5.9,0-12.3,0.1c11.4,6.3,24.9,11,45.5,11C1180.6,96,1194.1,91.2,1205.4,85z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M1447.4,83.9c-2.4,0.7-5.2,1.1-8.6,1.1c-19.3,0-19.6-13-39-13s-19.6,13-39,13c-3,0-5.5-0.3-7.7-0.8c11.6,6.6,25.4,11.8,46.9,11.8C1421.8,96,1435.7,90.7,1447.4,83.9z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M985.8,72c-17.6,0.8-18.3,13-37,13c-19.4,0-19.5-13-39-13c-18.2,0-19.6,11.4-35.5,12.8c11.4,6.3,25,11.2,45.7,11.2C953.7,96,968.5,83.2,985.8,72z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M743.8,73.5c-10.3,3.4-13.6,11.5-29,11.5c-19.4,0-19.5-13-39-13s-19.5,13-39,13c-0.9,0-1.7,0-2.5-0.1c11.4,6.3,25,11.1,45.7,11.1C712.4,96,727.3,84.2,743.8,73.5z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M265.5,72.3c-1.5-0.2-3.2-0.3-5.1-0.3c-19.4,0-19.6,13-39,13c-19.4,0-19.6-13-39-13c-15.9,0-18.9,8.7-30.1,11.9C164.1,90.6,178,96,200,96C233.7,96,248.4,83.4,265.5,72.3z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M1692.3,96V85c0,0,0,0-19.5,0s-19.6-13-39-13s-19.6,13-39,13c-0.1,0-0.2,0-0.4,0c11.4,6.2,24.9,11,45.6,11C1669.9,96,1684.8,96,1692.3,96z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M25.5,72C6,72,6.1,84.9-13.5,84.9L-20,85v8.9C0.7,90.1,12.6,80.6,25.9,72C25.8,72,25.7,72,25.5,72z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M-40,95.6C20.3,95.6,20.1,56,80,56s60,40,120,40s59.9-40,120-40s60.3,40,120,40s60.3-40,120-40s60.2,40,120,40s60.1-40,120-40s60.5,40,120,40s60-40,120-40s60.4,40,120,40s59.9-40,120-40s60.3,40,120,40s60.2-40,120-40s60.2,40,120,40s59.8,0,59.8,0l0.2,143H-60V96L-40,95.6z"></path>
+        </svg>
+      {% when 'circle_wave_1' %}
+        <svg
+          preserveAspectRatio="xMidYMax meet"
+          class="svg-separator sep1"
+          viewBox="0 0 1600 100"
+          style="display: block;"
+          data-height="100"
+          width="100%"
+          height="200"
+        >
+          <path fill="currentColor" style="opacity: 1;" d="M-40,71.627C20.307,71.627,20.058,32,80,32s60.003,40,120,40s59.948-40,120-40s60.313,40,120,40s60.258-40,120-40s60.202,40,120,40s60.147-40,120-40s60.513,40,120,40s60.036-40,120-40c59.964,0,60.402,40,120,40s59.925-40,120-40s60.291,40,120,40s60.235-40,120-40s60.18,40,120,40s59.82,0,59.82,0l0.18,26H-60V72L-40,71.627z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M-40,83.627C20.307,83.627,20.058,44,80,44s60.003,40,120,40s59.948-40,120-40s60.313,40,120,40s60.258-40,120-40s60.202,40,120,40s60.147-40,120-40s60.513,40,120,40s60.036-40,120-40c59.964,0,60.402,40,120,40s59.925-40,120-40s60.291,40,120,40s60.235-40,120-40s60.18,40,120,40s59.82,0,59.82,0l0.18,14H-60V84L-40,83.627z"></path>
+          <path fill="currentColor" style="opacity: 1;" d="M-40,95.627C20.307,95.627,20.058,56,80,56s60.003,40,120,40s59.948-40,120-40s60.313,40,120,40s60.258-40,120-40s60.202,40,120,40s60.147-40,120-40s60.513,40,120,40s60.036-40,120-40c59.964,0,60.402,40,120,40s59.925-40,120-40s60.291,40,120,40s60.235-40,120-40s60.18,40,120,40s59.82,0,59.82,0l0.18,138H-60V96L-40,95.627z"></path>
+        </svg>
+      {% when 'clouds' %}
+        <svg
+          id="clouds"
+          xmlns="http://www.w3.org/2000/svg"
+          version="1.1"
+          width="100%"
+          height="200"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M-5 100 Q 0 20 5 100 Z M0 100 Q 5 0 10 100 M5 100 Q 10 30 15 100 M10 100 Q 15 10 20 100 M15 100 Q 20 30 25 100 M20 100 Q 25 -10 30 100 M25 100 Q 30 10 35 100 M30 100 Q 35 30 40 100 M35 100 Q 40 10 45 100 M40 100 Q 45 50 50 100 M45 100 Q 50 20 55 100 M50 100 Q 55 40 60 100 M55 100 Q 60 60 65 100 M60 100 Q 65 50 70 100 M65 100 Q 70 20 75 100 M70 100 Q 75 45 80 100 M75 100 Q 80 30 85 100 M80 100 Q 85 20 90 100 M85 100 Q 90 50 95 100 M90 100 Q 95 25 100 100 M95 100 Q 100 15 105 100 Z"></path>
+        </svg>
+      {% when 'curved_1' %}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 360 74.65"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+          style="--max-height: 130px;"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0,20.29,12,23.6A474.72,474.72,0,0,0,72,37c24,3.31,48,3.31,72-6.69S192,.29,216,7c24,6.43,48,40.18,72,50,24,10.18,48-3.57,60-10l12-6.69v40H0Z" transform="translate(0 -5.64)"/>
+        </svg>
+      {% when 'curved_2' %}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1440 320"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+          style="--max-height: 120px;"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0,192L48,181.3C96,171,192,149,288,144C384,139,480,149,576,149.3C672,149,768,139,864,144C960,149,1056,171,1152,154.7C1248,139,1344,85,1392,58.7L1440,32L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+        </svg>
+      {% when 'curved_3' %}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1440 195"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0,140l34.3-5.3C68.6,129,137,119,206,92c68.3-27,137-69,205-64,69,5,138,59,206,58.7C685.7,87,754,33,823,28c68.4-5,137,37,206,37.3C1097.1,65,1166,23,1234,12c68.9-11,137,11,172,21.3L1440,44V204H0Z" transform="translate(0 -9)"/>
+        </svg>
+      {% when 'curved_4' %}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1440 226.97"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+          style="--max-height: 120px;"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0,81,21.8,70.3C43.6,60,87,38,131,27.7,174.5,17,218,17,262,49c43.5,32,87,96,131,106.7C436.4,166,480,124,524,97c43.3-27,87-37,131-26.7,43.2,10.7,87,42.7,130,64C829.1,156,873,166,916,161c44-5,88-27,131-58.7C1090.9,70,1135,28,1178,17c43.8-11,87,11,131,26.7,43.7,16.3,87,26.3,109,32l22,5.3V241H0Z" transform="translate(0 -14.03)"/>
+        </svg>
+      {% when 'curved_5' %}
+        <svg
+          id="curveUpColor"
+          xmlns="http://www.w3.org/2000/svg"
+          version="1.1"
+          width="100%"
+          height="200"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0 100 C 20 0 50 0 100 100 Z"/>
+        </svg>
+      {% when 'mountain' %}
+        <svg
+          preserveAspectRatio="xMidYMax meet"
+          class="svg-separator sep1"
+          viewBox="0 0 1600 100"
+          style="display: block;"
+          width="100%"
+          height="200"
+        >
+          <polygon fill="currentColor" points="-40,63.667 19.833,3.833 80,64 140,4 200,64 260,4 320,64 380,4 440,64 500,4 560,64 620,4 680,64 740,4 800,64 860,4 920,64 980,4 1040,64 1100,4 1160,64 1220,4 1280.333,64.333 1340.333,4.333 1400,64 1460,4 1520,64 1578,6 1636,64 1636,104 -40,104 "></polygon>
+          <polygon fill="currentColor" points="-40,86 20,26 80,86 140,26 200,76 260,4 200,64 140,4 80,64 19.833,3.833 -40,63.667 "></polygon>
+          <polygon fill="currentColor" points="1159,69 1220,8 1281,73 1340,14 1399,73 1460,12 1521,73 1578,16 1634,72 1636,73.333 1636,64 1578,6 1520,64 1460,4 1400,64 1340.333,4.333 1280.333,64.333 1220,4 1160,64 1100,4 1040,64 1100,10 "></polygon>
+        </svg>
+      {% when 'mountain_1' %}
+        <svg
+          preserveAspectRatio="xMidYMax meet"
+          class="svg-separator sep1"
+          viewBox="0 0 1600 200"
+          style="display: block;"
+          data-height="200"
+          width="100%"
+          height="200"
+        >
+          <polygon fill="currentColor" style="opacity: 0.8;" points="1488,134 1304,100 1068,152 909.935,92.044 672,198 364,142 242,32 -4,95 -4,204 1604,204 1604,0 "></polygon>
+          <polygon fill="currentColor" style="opacity: 1;" points="672,198 364,142 242,32 -4,95 -4,82.333 242,32 374,136 "></polygon>
+          <polygon fill="currentColor" style="opacity: 1;" points="894,86 672,198 909.935,92.044 "></polygon>
+          <polygon fill="currentColor" style="opacity: 1;" points="1068,152 1302,86 1486,126 1604,0 1488,134 1304,100 "></polygon>
+        </svg>
+      {% when 'mountain_2' %}
+        <svg
+          preserveAspectRatio="xMidYMax meet"
+          class="svg-separator sep1"
+          viewBox="0 0 1600 200"
+          style="display: block;"
+          data-height="200"
+          width="100%"
+          height="200"
+        >
+          <polygon fill="currentColor" points="-4,188.586 174,76 292,124 402,60 536,108 752,8 882,66 990,32 1210,116 1380,64 1536,150 1604,115.09 1604,204 -4,204 "></polygon>
+          <polygon fill="currentColor" points="174,76 174,78 -4,198 -4,188.586 "></polygon>
+          <polygon fill="currentColor" points="292,124 302,138 402,64 402,60 "></polygon>
+          <polygon fill="currentColor" points="536,108 544,120 752,12 752,8 "></polygon>
+          <polygon fill="currentColor" points="882,66 890,78 990,36 990,32 "></polygon>
+          <polygon fill="currentColor" points="1210,116 1222,130 1380,68 1380,64 "></polygon>
+          <polygon fill="currentColor" points="1536,150 1546,164 1604,124 1604,115.09 "></polygon>
+          <polygon fill="currentColor" points="174,76 292,124 282,140 174,78 "></polygon>
+          <polygon fill="currentColor" points="402,60 536,108 528,120 402,64 "></polygon>
+          <polygon fill="currentColor" points="752,8 882,66 874,80 752,12 "></polygon>
+          <polygon fill="currentColor" points="990,32 990,36 1192,130 1210,116 "></polygon>
+          <polygon fill="currentColor" points="1380,64 1536,150 1526,168 1380,68 "></polygon>
+        </svg>
+      {% when 'slit' %}
+        <svg
+          id="slit"
+          xmlns="http://www.w3.org/2000/svg"
+          version="1.1"
+          width="100%"
+          height="200"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          <path style="opacity:0.5" fill="currentColor" id="slitPath2" d="M50 100 C49 80 47 0 40 0 L47 0 Z" />
+          <path style="opacity:0.5" fill="currentColor" id="slitPath3" d="M50 100 C51 80 53 0 60 0 L53 0 Z" />
+          <path fill="currentColor" id="slitPath1" d="M47 0 L50 100 L53 0 Z" />
+        </svg>
+      {% when 'sharp_1' %}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1440 320"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0,160L240,288L480,288L720,160L960,224L1200,32L1440,96L1440,320L1200,320L960,320L720,320L480,320L240,320L0,320Z"></path>
+        </svg>
+      {% when 'sharp_2' %}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1440 320"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+          style="--max-height: 170px;"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0,32L240,32L480,224L720,192L960,224L1200,192L1440,96L1440,320L1200,320L960,320L720,320L480,320L240,320L0,320Z"></path>
+        </svg>
+      {% when 'sharp_3' %}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1440 320"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0,0L360,32L720,160L1080,96L1440,224L1440,320L1080,320L720,320L360,320L0,320Z"></path>
+        </svg>
+      {% when 'sharp_4' %}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1440 320"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0,64L240,192L480,224L720,96L960,256L1200,160L1440,288L1440,320L1200,320L960,320L720,320L480,320L240,320L0,320Z"></path>
+        </svg>
+      {% when 'stamp' %}
+        <svg
+          id="stamp"
+          xmlns="http://www.w3.org/2000/svg"
+          version="1.1"
+          width="100%"
+          height="200"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          <path fill="currentColor" fill-opacity="1" d="M0 0 Q 2.5 40 5 0 Q 7.5 40 10 0 Q 12.5 40 15 0 Q 17.5 40 20 0 Q 22.5 40 25 0 Q 27.5 40 30 0 Q 32.5 40 35 0 Q 37.5 40 40 0 Q 42.5 40 45 0 Q 47.5 40 50 0 Q 52.5 40 55 0 Q 57.5 40 60 0 Q 62.5 40 65 0 Q 67.5 40 70 0 Q 72.5 40 75 0 Q 77.5 40 80 0 Q 82.5 40 85 0 Q 87.5 40 90 0 Q 92.5 40 95 0 Q 97.5 40 100 0 Z"></path>
+        </svg>
+      {% when 'random_1' %}
+        <svg
+          class="section-wrapper--{{ section.id }}"
+          viewBox="0 0 1920 60"
+          aria-hidden="true"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+        >
+          <path fill="currentColor" d="M0,80.75H1920V45.833H1742.083a80.491,80.491,0,0,1,12.863-1.55c5.2-.26,17.24-.3,24.153-.24,26.69.222,54.377,1.094,79.341.96,19.287-.1,37.1-.372,53.573-.788L1920,44V34.078l-6.614.216-9.221.256c-6.252.147-12.7.249-19.265.32-13.132.14-26.739.15-40.206.125-26.935-.052-53.313-.247-74.22.168-14.367-1.4-32.582-.756-48.293-1.92-10.145.509-20.876.936-24.149,2.4-16.09-.266-37.611,2.532-50.019.479V34.684c-10.959-2.291-33.371-1.869-48.292-3.84-15.861-.512-26.214,1.347-39.671,1.92-7.032.178-5.941-.773-13.8-.481-40.751-.071-41.131,5.477-62.087,8.16-4.569-5.691-47.085-5.126-77.622-5.04-2.333-4.154-22.643-5.808-50.015-6.479-4.677-2.069-17.763-2.969-22.423-5.04-4.7-.175-3.474.477-6.9.479-11.485-2.964-40.092-2.449-63.813-3.36-23.312.6-29.4,3.589-55.195,3.841-8.3-3.783-56.5-4.561-84.513-3.361-.316-1.857-5.682-3.862-20.7-4.8-2.193-.137-6.78.122-10.352,0-16.331-.564-22.974-3.145-39.671-1.441-22.812-1.938-73.831-3.919-98.311-.719-4.315-2.2-15.369-3.462-20.7-5.521-23.122-.714-41.26-2.815-65.54-2.64-13.5,1-29.918,1.6-39.671,3.12.27,1.317-1.305,2.38-6.9,2.88-35.562-1.333-83.117-2.545-93.139,2.88-14.338-.314-8.341,2.2-22.423,1.92-5.17-.16-2.615-1.4-6.9-1.68-36.327-1.894-80.653-1.762-100.041,2.161-12.433-1.631-21.648-3.708-36.221-5.04-13.359.1-36.33-.325-48.293-1.2-32.483.6-42.463,4.331-53.471,7.92-25.227-.147-43.752,2.274-58.641,4.321-11.966-1.189-27.56-.426-39.67-1.441-19.514,1.284-40.772,2.328-53.468,4.561C301.584,31.04,294,33.888,283.7,37.8c-15.047-.774-19.865-3.5-36.221-4.321-10.453-.522-37.12-1.01-48.3-.959-10.184.046-17.188,1.062-27.595.719-18.244,2.022-31.516,4.736-46.57,7.2-3.726,2.091-9.8,3.854-17.5,5.39H4.061c-.734-1.281-1.512-2.592-2.344-3.949-.546-.09-1.13-.175-1.717-.26Z"/>
+        </svg>
+      {% when 'waves_1' %}
+        <svg
+          id="wave"
+          style="transform:rotate(0deg); transition: 0.3s"
+          viewBox="0 0 1440 250"
+          version="1.1"
+          xmlns="http://www.w3.org/2000/svg"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+        >
+          <path style="transform:translate(0, 0px); opacity:1" fill="currentColor" d="M0,125L30,120.8C60,117,120,108,180,104.2C240,100,300,100,360,120.8C420,142,480,183,540,191.7C600,200,660,175,720,162.5C780,150,840,150,900,145.8C960,142,1020,133,1080,125C1140,117,1200,108,1260,108.3C1320,108,1380,117,1440,133.3C1500,150,1560,175,1620,170.8C1680,167,1740,133,1800,125C1860,117,1920,133,1980,125C2040,117,2100,83,2160,62.5C2220,42,2280,33,2340,25C2400,17,2460,8,2520,16.7C2580,25,2640,50,2700,58.3C2760,67,2820,58,2880,50C2940,42,3000,33,3060,41.7C3120,50,3180,75,3240,108.3C3300,142,3360,183,3420,183.3C3480,183,3540,142,3600,108.3C3660,75,3720,50,3780,33.3C3840,17,3900,8,3960,37.5C4020,67,4080,133,4140,158.3C4200,183,4260,167,4290,158.3L4320,150L4320,250L4290,250C4260,250,4200,250,4140,250C4080,250,4020,250,3960,250C3900,250,3840,250,3780,250C3720,250,3660,250,3600,250C3540,250,3480,250,3420,250C3360,250,3300,250,3240,250C3180,250,3120,250,3060,250C3000,250,2940,250,2880,250C2820,250,2760,250,2700,250C2640,250,2580,250,2520,250C2460,250,2400,250,2340,250C2280,250,2220,250,2160,250C2100,250,2040,250,1980,250C1920,250,1860,250,1800,250C1740,250,1680,250,1620,250C1560,250,1500,250,1440,250C1380,250,1320,250,1260,250C1200,250,1140,250,1080,250C1020,250,960,250,900,250C840,250,780,250,720,250C660,250,600,250,540,250C480,250,420,250,360,250C300,250,240,250,180,250C120,250,60,250,30,250L0,250Z"></path>
+          <path style="transform:translate(0, 15%); opacity:0.5" fill="currentColor" d="M0,75L30,62.5C60,50,120,25,180,41.7C240,58,300,117,360,125C420,133,480,92,540,87.5C600,83,660,117,720,116.7C780,117,840,83,900,62.5C960,42,1020,33,1080,50C1140,67,1200,108,1260,129.2C1320,150,1380,150,1440,141.7C1500,133,1560,117,1620,95.8C1680,75,1740,50,1800,70.8C1860,92,1920,158,1980,158.3C2040,158,2100,92,2160,79.2C2220,67,2280,108,2340,129.2C2400,150,2460,150,2520,150C2580,150,2640,150,2700,162.5C2760,175,2820,200,2880,212.5C2940,225,3000,225,3060,187.5C3120,150,3180,75,3240,66.7C3300,58,3360,117,3420,116.7C3480,117,3540,58,3600,50C3660,42,3720,83,3780,83.3C3840,83,3900,42,3960,37.5C4020,33,4080,67,4140,100C4200,133,4260,167,4290,183.3L4320,200L4320,250L4290,250C4260,250,4200,250,4140,250C4080,250,4020,250,3960,250C3900,250,3840,250,3780,250C3720,250,3660,250,3600,250C3540,250,3480,250,3420,250C3360,250,3300,250,3240,250C3180,250,3120,250,3060,250C3000,250,2940,250,2880,250C2820,250,2760,250,2700,250C2640,250,2580,250,2520,250C2460,250,2400,250,2340,250C2280,250,2220,250,2160,250C2100,250,2040,250,1980,250C1920,250,1860,250,1800,250C1740,250,1680,250,1620,250C1560,250,1500,250,1440,250C1380,250,1320,250,1260,250C1200,250,1140,250,1080,250C1020,250,960,250,900,250C840,250,780,250,720,250C660,250,600,250,540,250C480,250,420,250,360,250C300,250,240,250,180,250C120,250,60,250,30,250L0,250Z"></path>
+        </svg>
+      {% when 'waves_2' %}
+        <svg
+          id="wave"
+          style="transform:rotate(0deg); transition: 0.3s"
+          viewBox="0 0 1440 250"
+          version="1.1"
+          xmlns="http://www.w3.org/2000/svg"
+          height="200"
+          width="100%"
+          preserveAspectRatio="none"
+        >
+          <path style="transform:translate(-5%, -5%); opacity:0.3" fill="currentColor" d="M0,100L30,100C60,100,120,100,180,83.3C240,67,300,33,360,45.8C420,58,480,117,540,133.3C600,150,660,125,720,133.3C780,142,840,183,900,175C960,167,1020,108,1080,91.7C1140,75,1200,100,1260,104.2C1320,108,1380,92,1440,108.3C1500,125,1560,175,1620,166.7C1680,158,1740,92,1800,83.3C1860,75,1920,125,1980,137.5C2040,150,2100,125,2160,120.8C2220,117,2280,133,2340,120.8C2400,108,2460,67,2520,41.7C2580,17,2640,8,2700,12.5C2760,17,2820,33,2880,41.7C2940,50,3000,50,3060,79.2C3120,108,3180,167,3240,154.2C3300,150,3360,75,3420,41.7C3480,8,3540,17,3600,54.2C3660,92,3720,158,3780,158.3C3840,158,3900,92,3960,79.2C4020,67,4080,108,4140,133.3C4200,158,4260,167,4290,170.8L4320,175L4320,250L4290,250C4260,250,4200,250,4140,250C4080,250,4020,250,3960,250C3900,250,3840,250,3780,250C3720,250,3660,250,3600,250C3540,250,3480,250,3420,250C3360,250,3300,250,3240,250C3180,250,3120,250,3060,250C3000,250,2940,250,2880,250C2820,250,2760,250,2700,250C2640,250,2580,250,2520,250C2460,250,2400,250,2340,250C2280,250,2220,250,2160,250C2100,250,2040,250,1980,250C1920,250,1860,250,1800,250C1740,250,1680,250,1620,250C1560,250,1500,250,1440,250C1380,250,1320,250,1260,250C1200,250,1140,250,1080,250C1020,250,960,250,900,250C840,250,780,250,720,250C660,250,600,250,540,250C480,250,420,250,360,250C300,250,240,250,180,250C120,250,60,250,30,250L0,250Z"></path>
+          <path style="transform:translate(0, 0); opacity:1" fill="currentColor" d="M0,75L30,87.5C60,100,120,125,180,116.7C240,108,300,67,360,66.7C420,67,480,108,540,133.3C600,158,660,167,720,154.2C780,142,840,108,900,112.5C960,117,1020,158,1080,154.2C1140,150,1200,100,1260,91.7C1320,83,1380,117,1440,141.7C1500,167,1560,183,1620,162.5C1680,142,1740,83,1800,54.2C1860,25,1920,25,1980,58.3C2040,92,2100,158,2160,183.3C2220,208,2280,192,2340,187.5C2400,183,2460,192,2520,183.3C2580,175,2640,150,2700,154.2C2760,158,2820,192,2880,175C2940,158,3000,92,3060,91.7C3120,92,3180,158,3240,154.2C3300,150,3360,75,3420,41.7C3480,8,3540,17,3600,54.2C3660,92,3720,158,3780,158.3C3840,158,3900,92,3960,79.2C4020,67,4080,108,4140,133.3C4200,158,4260,167,4290,170.8L4320,175L4320,250L4290,250C4260,250,4200,250,4140,250C4080,250,4020,250,3960,250C3900,250,3840,250,3780,250C3720,250,3660,250,3600,250C3540,250,3480,250,3420,250C3360,250,3300,250,3240,250C3180,250,3120,250,3060,250C3000,250,2940,250,2880,250C2820,250,2760,250,2700,250C2640,250,2580,250,2520,250C2460,250,2400,250,2340,250C2280,250,2220,250,2160,250C2100,250,2040,250,1980,250C1920,250,1860,250,1800,250C1740,250,1680,250,1620,250C1560,250,1500,250,1440,250C1380,250,1320,250,1260,250C1200,250,1140,250,1080,250C1020,250,960,250,900,250C840,250,780,250,720,250C660,250,600,250,540,250C480,250,420,250,360,250C300,250,240,250,180,250C120,250,60,250,30,250L0,250Z"></path>
+        </svg>
+      {% when 'waves_3' %}
+        <svg
+          class="waves-animated-1"
+          xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          viewBox="0 24 150 28"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+          </defs>
+          <g class="scroll-effect1">
+            <use xlink:href="#gentle-wave" x="50" y="3" fill="currentColor"/>
+          </g>
+          <g class="scroll-effect2">
+            <use xlink:href="#gentle-wave" x="50" y="0" fill="currentColor"/>
+          </g>
+          <g class="scroll-effect3">
+            <use xlink:href="#gentle-wave" x="50" y="9" fill="currentColor"/>
+          </g>
+          <g class="scroll-effect4">
+            <use xlink:href="#gentle-wave" x="50" y="6" fill="currentColor"/>
+          </g>
+        </svg>
+      {% when 'water' %}
+        <svg
+          preserveAspectRatio="xMidYMax meet"
+          class="svg-separator sep1"
+          viewBox="0 0 1600 200"
+          style="display: block;"
+          data-height="200"
+        >
+          <path style="opacity:0.5" fill="currentColor" d="M-16,129.803C28.268,129.803,43.874,86,74.839,86 c26.605,0,15.874,35.884-0.894,27.723c8.831,0,8.943-12.52,0.894-12.52c-12.967,0-9.167,38.455,26.829,38.455s1.409,0,1.409,0 v16.097H-16V129.803z"></path>
+          <path style="opacity:0.5" fill="currentColor" d="M-114,123.448C-17.538,133.448,16.468,38,83.943,38 c57.974,0,34.59,78.192-1.949,60.41c19.244,0,19.487-27.282,1.949-27.282c-28.256,0-19.974,83.795,58.462,83.795s3.071,0,3.071,0 V180H-114V123.448z"></path>
+          <path style="opacity:0.5" fill="currentColor" d="M158,172.749C238.596,172.749,267.01,93,323.386,93 c48.439,0,28.901,65.332-1.628,50.474c16.079,0,16.282-22.795,1.628-22.795c-23.609,0-16.689,70.013,48.846,70.013s2.566,0,2.566,0 L158,192V172.749z"></path>
+          <path style="opacity:0.6" fill="currentColor" d="M156,160.626c53.515,0,72.381-52.953,109.815-52.953 c32.163,0,19.19,43.38-1.081,33.514c10.676,0,10.811-15.136,1.081-15.136c-15.676,0-11.081,46.488,32.433,46.488s1.704,0,1.704,0 V192H156V160.626z"></path>
+          <path style="opacity:0.7" fill="currentColor" d="M-108.04,114.107c68.046,0,92.035-67.331,139.634-67.331 c40.897,0,24.4,55.159-1.375,42.615c13.575,0,13.747-19.245,1.375-19.245c-19.933,0-14.09,59.111,41.24,59.111s2.166,0,2.166,0V154 h-183.04V114.107z"></path>
+          <path fill="currentColor" d="M-4,142.333C121.654,142.333,165.952,18,253.846,18 c75.519,0,45.058,101.856-2.538,78.692c25.067,0,25.385-35.538,2.538-35.538c-36.808,0-26.019,109.154,76.154,109.154 s1276,0,1276,0V216H-4V142.333z"></path>
+        </svg>
+    {% endcase %}
+  </div>
+</div>
+<div class="section-{{ section.id }}-bottom-padding"></div>
+
+{% schema %}
+{
+  "name": "GM Section divider",
+  "settings": [
+    {
+      "type": "select",
+      "id": "shape",
+      "options": [
+        {
+          "value": "half_circle",
+          "label": "Half circle"
+        },
+        {
+          "value": "triangle",
+          "label": "Triangle"
+        },
+        {
+          "value": "triangle_shadow",
+          "label": "Triangle shadow"
+        },
+        {
+          "value": "diagonal_1",
+          "label": "Diagonal 1"
+        },
+        {
+          "value": "diagonal_2",
+          "label": "Diagonal 2"
+        },
+        {
+          "value": "mountain",
+          "label": "Mountain"
+        },
+        {
+          "value": "mountain_1",
+          "label": "Mountain 1"
+        },
+        {
+          "value": "mountain_2",
+          "label": "Mountain 2"
+        },
+        {
+          "value": "circle_wave",
+          "label": "Circle wave"
+        },
+        {
+          "value": "circle_wave_1",
+          "label": "Circle wave 1"
+        },
+        {
+          "value": "clouds",
+          "label": "Clouds"
+        },
+        {
+          "value": "curved_1",
+          "label": "Curved 1"
+        },
+        {
+          "value": "curved_2",
+          "label": "Curved 2"
+        },
+        {
+          "value": "curved_3",
+          "label": "Curved 3"
+        },
+        {
+          "value": "curved_4",
+          "label": "Curved 4"
+        },
+        {
+          "value": "curved_5",
+          "label": "Curved 5"
+        },
+        {
+          "value": "slit",
+          "label": "Slit"
+        },
+        {
+          "value": "sharp_1",
+          "label": "Sharp 1"
+        },
+        {
+          "value": "sharp_2",
+          "label": "Sharp 2"
+        },
+        {
+          "value": "sharp_3",
+          "label": "Sharp 3"
+        },
+        {
+          "value": "sharp_4",
+          "label": "Sharp 4"
+        },
+        {
+          "value": "stamp",
+          "label": "Stamp"
+        },
+        {
+          "value": "waves_1",
+          "label": "Waves 1"
+        },
+        {
+          "value": "waves_2",
+          "label": "Waves 2"
+        },
+        {
+          "value": "waves_3",
+          "label": "Waves 3 (Animated)"
+        },
+        {
+          "value": "water",
+          "label": "Water"
+        },
+        {
+          "value": "random_1",
+          "label": "Random 1"
+        }
+      ],
+      "label": "Shape",
+      "default": "diagonal_1"
+    },
+    {
+      "type": "checkbox",
+      "id": "flip_horizontal",
+      "label": "Flip horizontal",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "flip_vertical",
+      "label": "Flip vertical",
+      "default": false
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "shape_color",
+      "label": "Shape color",
+      "default": "#777777"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Section divider"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

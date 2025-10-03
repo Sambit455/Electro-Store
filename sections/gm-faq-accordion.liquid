@@ -1,0 +1,608 @@
+
+
+{%- liquid
+  assign open = section.settings.open
+  assign title = section.settings.title
+  assign title_align = section.settings.title_align
+  assign title_margin = section.settings.title_margin
+  assign title_color = section.settings.title_color
+  assign section_width = section.settings.section_width
+  assign section_bg = section.settings.section_bg
+  assign inner_bg = section.settings.inner_bg
+  assign border_color = section.settings.border_color
+  assign border_radius_inner = section.settings.border_radius_inner
+  assign btn_bg = section.settings.btn_bg
+  assign activebtn_fontcolor = section.settings.activebtn_fontcolor
+  assign answer_bg = section.settings.answer_bg
+  assign answer_text = section.settings.answer_text
+  assign padding_top = section.settings.padding_top
+  assign padding_bottom = section.settings.padding_bottom
+  assign text_icon_color = section.settings.text_icon_color
+  assign tfont = section.settings.tfont
+  assign qfont = section.settings.qfont
+  assign afont = section.settings.afont
+  assign title_size = section.settings.title_size
+  assign title_size_mb = section.settings.title_size_mb
+  assign question_size = section.settings.question_size
+  assign question_size_mb = section.settings.question_size_mb
+  assign answer_size = section.settings.answer_size
+  assign answer_size_mb = section.settings.answer_size_mb
+  assign icon_size = section.settings.icon_size
+  assign icon_size_mb = section.settings.icon_size_mb
+  assign icon_width = section.settings.icon_width
+  assign icon_width_mb = section.settings.icon_width_mb
+  assign accordion_mode = section.settings.accordion_mode
+-%}
+
+<style>
+{{ tfont | font_face }}
+{{ qfont | font_face }}
+{{ afont | font_face }}
+
+  .accordion-main-container-{{ section.id }} > * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  .accordion-main-container-{{ section.id }} {
+    width: 100%;
+    background-color: {{ section_bg }};
+    padding: {{ padding_top }}px 0 {{ padding_bottom }}px;
+    margin: 0 auto;
+  }
+  
+  .accordion-container-gm-{{ section.id }} {
+    width: {{ section_width }}%;
+    background-color: {{ inner_bg }};
+    margin: 0 auto;
+    padding: 20px 30px;
+    border-radius: {{ border_radius_inner }}px;
+  }
+  
+  .accordion-main-container-{{ section.id }} h2 {
+    color: {{ title_color }};
+    text-align: {{ title_align }};
+    font-family: {{ tfont.family }}, {{ tfont.fallback_families }};
+    font-size: {{ title_size }}rem;
+    margin-bottom: {{ title_margin }}rem;
+    padding: 0 20px;
+    line-height: 1.4;
+  }
+  
+  .accordion-container-gm-{{ section.id }} .single-accordion-gm-{{ section.id }} button {
+    color: {{ text_icon_color }};
+  }
+  
+  .accordion-container-gm-{{ section.id }} .single-accordion-gm-{{ section.id }} button {
+    display: block;
+    width: 100%;
+    position: relative;
+    padding: 20px 10px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  .accordion-container-gm-{{ section.id }} .single-accordion-gm-{{ section.id }} {
+    border-bottom: 1px solid {{ border_color }} !important;
+  }
+
+  .accordion-container-gm-{{ section.id }} .single-accordion-gm-{{ section.id }} button span.accordion-button-text-{{ section.id }} {
+    display: inline-block;
+    font-family: {{ qfont.family }}, {{ qfont.fallback_families }};
+    font-size: {{ question_size }}rem;
+    text-align: left;
+    width: 95% !important;
+    line-height: 1.5;
+  }
+
+  .single-accordion-gm-{{ section.id }} button svg {
+    height: {{ icon_size }}rem;
+    stroke-width: {{ icon_width }}px;
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+    -moz-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -o-transform: translateY(-50%);
+  }
+
+  .answer-content-gm-{{ section.id }} {
+    max-height: 0;
+    overflow: hidden;
+    transition: all .5s ease;
+    -webkit-transition: all .5s ease;
+    -moz-transition: all .5s ease;
+    -ms-transition: all .5s ease;
+    -o-transition: all .5s ease;
+  }
+
+  .answer-content-gm-{{ section.id }} p {
+    padding: 0 30px;
+    font-family: {{ afont.family }}, {{ afont.fallback_families }};
+    font-size: {{ answer_size }}rem;
+  }
+
+  .answer-content-gm-{{ section.id }} p:last-child {
+    margin-bottom: 20px;
+  }
+
+  .show-{{ section.id }} {
+    display: inline-block;
+  }
+
+  .hide-{{ section.id }} {
+    display: none;
+  }
+
+  .active-button-{{ section.id }} {
+    background-color: {{ btn_bg }} !important;
+    color: {{ activebtn_fontcolor }} !important;
+    transition: all .3s ease;
+    -webkit-transition: all .3s ease;
+    -moz-transition: all .3s ease;
+    -ms-transition: all .3s ease;
+    -o-transition: all .3s ease;
+  }
+
+  .active-answer-{{ section.id }} {
+    background-color: {{ answer_bg }} !important;
+    color: {{ answer_text }} !important;
+  }
+
+  @media only screen and (max-width: 749px){
+    .accordion-container-gm-{{ section.id }} {
+      width: 100%;    
+      padding: 30px 10px 50px;
+    }  
+    .accordion-main-container-{{ section.id }} h2 {
+      font-size: {{ title_size_mb }}rem;
+    }
+    .accordion-container-gm-{{ section.id }} .single-accordion-gm-{{ section.id }} button span.accordion-button-text-{{ section.id }} {
+      font-size: {{ question_size_mb }}rem;
+      width: 90% !important;
+    }
+    .single-accordion-gm-{{ section.id }} button svg {
+      height: {{ icon_size_mb }}rem;
+      stroke-width: {{ icon_width_mb }}px;
+      right: 2%;
+    }
+    .answer-content-gm-{{ section.id }} p {
+      font-size: {{ answer_size_mb }}rem;
+    }
+  }
+</style>
+
+<section class="accordion-main-container-{{ section.id }}">
+  {% if title != blank %}
+    <h2>{{ title }}</h2>
+  {% endif %}
+  <div class="accordion-container-gm-{{ section.id }}" id="accordion-container-{{ section.id }}">
+    {% for block in section.blocks %}
+      <div class="single-accordion-gm-{{ section.id }}" data-accordion-item>
+        <button 
+          data-accordion-button
+          data-item-index="{{ forloop.index }}"
+          {% if open == true and forloop.first %}aria-expanded="true"{% else %}aria-expanded="false"{% endif %}
+        >
+          <!-- chevron down -->
+          <svg class="{% if open == true and forloop.first %}hide-{{ section.id }}{% else %}show-{{ section.id }}{% endif %}"
+            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+
+          <!-- chevron up -->
+          <svg class="{% if open == true and forloop.first %}show-{{ section.id }}{% else %}hide-{{ section.id }}{% endif %}" 
+            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+          </svg>
+
+
+          <span class="accordion-button-text-{{ section.id }}">
+              {{ block.settings.question }} 
+          </span>                
+        </button>
+        <div 
+          class="answer-content-gm-{{ section.id }} {% if open == true and forloop.first %}active-answer-{{ section.id }}{% endif %}"
+          {% if open == true and forloop.first %}style="max-height: auto"{% endif %}
+          data-accordion-content
+        >
+          {{ block.settings.answer }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const accordionContainer = document.getElementById('accordion-container-{{ section.id }}');
+  if (!accordionContainer) return;
+  
+  const accordionMode = {{ accordion_mode | json }};
+  const openFirst = {{ open | json }};
+  const sectionId = '{{ section.id }}';
+  
+  // Initialize accordion state
+  const accordionItems = accordionContainer.querySelectorAll('[data-accordion-item]');
+  
+  // Open first item if configured
+  if (openFirst && accordionItems.length > 0) {
+    const firstItem = accordionItems[0];
+    openAccordionItem(firstItem, sectionId);
+  }
+  
+  // Add click handlers
+  accordionItems.forEach(item => {
+    const button = item.querySelector('[data-accordion-button]');
+    button.addEventListener('click', () => toggleAccordionItem(item, sectionId, accordionMode));
+  });
+  
+  function toggleAccordionItem(item, sectionId, accordionMode) {
+    const isOpen = item.classList.contains('is-open');
+    
+    if (accordionMode) {
+      // Close all other items when in accordion mode
+      accordionItems.forEach(otherItem => {
+        if (otherItem !== item && otherItem.classList.contains('is-open')) {
+          closeAccordionItem(otherItem, sectionId);
+        }
+      });
+    }
+    
+    if (isOpen) {
+      closeAccordionItem(item, sectionId);
+    } else {
+      openAccordionItem(item, sectionId);
+    }
+  }
+  
+  function openAccordionItem(item, sectionId) {
+    const button = item.querySelector('[data-accordion-button]');
+    const content = item.querySelector('[data-accordion-content]');
+    const downIcon = item.querySelector('.show-{{ section.id }}');
+    const upIcon = item.querySelector('.hide-{{ section.id }}');
+    
+    // Update UI state
+    button.classList.add(`active-button-${sectionId}`);
+    button.setAttribute('aria-expanded', 'true');
+    content.classList.add(`active-answer-${sectionId}`);
+    content.style.maxHeight = content.scrollHeight + 'px';
+    
+    // Toggle icons
+    if (downIcon) downIcon.classList.replace(`show-${sectionId}`, `hide-${sectionId}`);
+    if (upIcon) upIcon.classList.replace(`hide-${sectionId}`, `show-${sectionId}`);
+    
+    // Mark as open
+    item.classList.add('is-open');
+  }
+  
+  function closeAccordionItem(item, sectionId) {
+    const button = item.querySelector('[data-accordion-button]');
+    const content = item.querySelector('[data-accordion-content]');
+    const downIcon = item.querySelector('.hide-{{ section.id }}');
+    const upIcon = item.querySelector('.show-{{ section.id }}');
+    
+    // Update UI state
+    button.classList.remove(`active-button-${sectionId}`);
+    button.setAttribute('aria-expanded', 'false');
+    content.classList.remove(`active-answer-${sectionId}`);
+    content.style.maxHeight = '0';
+    
+    // Toggle icons
+    if (downIcon) downIcon.classList.replace(`hide-${sectionId}`, `show-${sectionId}`);
+    if (upIcon) upIcon.classList.replace(`show-${sectionId}`, `hide-${sectionId}`);
+    
+    // Mark as closed
+    item.classList.remove('is-open');
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "GM Faq Accordion",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "open",
+      "label": "1st Accordion open by default",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "accordion_mode",
+      "label": "Close others when opening one",
+      "info": "Automatically close other accordions when opening a new one. Note: Keep it turned off if you have more text in one accordion than others.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "select",
+      "id": "title_align",
+      "label": "Title align",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "title_margin",
+      "label": "Space below main title",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 0.5,
+      "unit": "rem"
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "label": "Section width desktop",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "unit": "%"
+    },    
+    {
+      "type": "number",
+      "id": "border_radius_inner",
+      "label": "Inner border radius",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Color settings"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section bg color",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "inner_bg",
+      "label": "Inner bg color",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Accordion border color",
+      "default": "#cacaca"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title text color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "text_icon_color",
+      "label": "Question text & icon color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Active button bg color",
+      "default": "#4169e1"
+    },
+    {
+      "type": "color",
+      "id": "activebtn_fontcolor",
+      "label": "Active question text color",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "answer_bg",
+      "label": "Active answer bg color",
+      "default": "#FFE4C4"
+    },
+    {
+      "type": "color",
+      "id": "answer_text",
+      "label": "Active answer text color",
+      "default": "#333"
+    },
+    {
+      "type": "header",
+      "content": "Font size settings"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title font size",
+      "min": 1,
+      "max": 5,
+      "step": 0.2,
+      "default": 2,
+      "unit": "rem"
+    },
+    {
+      "type": "range",
+      "id": "title_size_mb",
+      "label": "Title font size mobile",
+      "min": 1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1.5,
+      "unit": "rem"
+    },
+    {
+      "type": "range",
+      "id": "question_size",
+      "label": "Question font size",
+      "min": 1,
+      "max": 5,
+      "step": 0.2,
+      "default": 1.2,
+      "unit": "rem"
+    },
+    {
+      "type": "range",
+      "id": "question_size_mb",
+      "label": "Question font size mobile",
+      "min": 1,
+      "max": 5,
+      "step": 0.2,
+      "default": 1,
+      "unit": "rem"
+    },
+    {
+      "type": "range",
+      "id": "answer_size",
+      "label": "Answer font size",
+      "min": 1,
+      "max": 5,
+      "step": 0.2,
+      "default": 1.2,
+      "unit": "rem"
+    },
+    {
+      "type": "range",
+      "id": "answer_size_mb",
+      "label": "Answer font size mobile",
+      "min": 1,
+      "max": 5,
+      "step": 0.2,
+      "default": 1,
+      "unit": "rem"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 1,
+      "max": 5,
+      "step": 0.2,
+      "default": 1.4,
+      "unit": "rem"
+    },
+    {
+      "type": "range",
+      "id": "icon_size_mb",
+      "label": "Icon size mobile",
+      "min": 1,
+      "max": 5,
+      "step": 0.2,
+      "default": 1.2,
+      "unit": "rem"
+    },
+    {
+      "type": "range",
+      "id": "icon_width",
+      "label": "Icon stroke width",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "default": 1.5,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "icon_width_mb",
+      "label": "Icon stroke width mobile",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "default": 1.5,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Choose your font"
+    },
+    {
+      "type": "font_picker",
+      "id": "tfont",
+      "label": "Title font",
+      "default": "helvetica_n4"
+    },
+    {
+      "type": "font_picker",
+      "id": "qfont",
+      "label": "Question font",
+      "default": "helvetica_n4"
+    },
+    {
+      "type": "font_picker",
+      "id": "afont",
+      "label": "Answer font",
+      "default": "helvetica_n4"
+    }, 
+    {
+      "type": "header",
+      "content": "Padding top & bottom"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Accordion item",
+      "type": "accordions",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Put your question here?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Write your answer here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Faq Accordion"
+    }
+  ]
+}
+{% endschema %}
